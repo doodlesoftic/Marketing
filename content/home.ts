@@ -215,22 +215,46 @@ export const homeContent = {
     headline: "Lorem ipsum dolor sit amet",
     items: [
       {
+        type: "quote" as const,
         quote:
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         name: "Lorem Ipsum",
         company: "Dolor Sit Amet",
       },
       {
+        type: "video" as const,
+        duration: "01:42",
+        quote: "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+        name: "Amet Consectetur",
+        company: "Adipiscing Co",
+      },
+      {
+        type: "quote" as const,
         quote:
           "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         name: "Consectetur Elit",
         company: "Tempor Incididunt",
       },
       {
+        type: "video" as const,
+        duration: "02:15",
+        quote: "Duis aute irure dolor in reprehenderit in voluptate velit.",
+        name: "Labore Dolore",
+        company: "Magna Group",
+      },
+      {
+        type: "quote" as const,
         quote:
           "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
         name: "Magna Aliqua",
         company: "Exercitation Co",
+      },
+      {
+        type: "quote" as const,
+        quote:
+          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        name: "Veniam Quis",
+        company: "Ullamco Labs",
       },
     ],
   },
