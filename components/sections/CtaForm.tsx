@@ -68,9 +68,16 @@ export function CtaForm() {
             <p className="type-body mt-4 text-[#D1D1D9]">
               {homeContent.ctaForm.description}
             </p>
-            <div className="mt-8 flex flex-col gap-2 text-[16px] text-[#A1A1AA]">
-              <p>{homeContent.ctaForm.phone}</p>
-              <p>{homeContent.ctaForm.email}</p>
+            <div className="mt-8 flex flex-col gap-3 text-[14px]">
+              <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
+                {homeContent.ctaForm.phone}
+              </p>
+              <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
+                {homeContent.ctaForm.email}
+              </p>
+              <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
+                {homeContent.ctaForm.hours}
+              </p>
             </div>
           </div>
 

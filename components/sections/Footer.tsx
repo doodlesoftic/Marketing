@@ -23,6 +23,17 @@ export function Footer() {
             <p className="mt-4 max-w-[320px] text-[15px] leading-[1.65] text-[var(--body)]">
               {homeContent.footer.description}
             </p>
+            <div className="mt-5 flex flex-col gap-2 text-[13px]">
+              <p className="w-fit rounded-[6px] border border-dashed border-[var(--emerald-action)]/40 bg-[var(--emerald-tint)] px-2.5 py-1 font-medium text-[var(--emerald-action)]">
+                {homeContent.ctaForm.phone}
+              </p>
+              <p className="w-fit rounded-[6px] border border-dashed border-[var(--emerald-action)]/40 bg-[var(--emerald-tint)] px-2.5 py-1 font-medium text-[var(--emerald-action)]">
+                {homeContent.ctaForm.email}
+              </p>
+              <p className="w-fit rounded-[6px] border border-dashed border-[var(--emerald-action)]/40 bg-[var(--emerald-tint)] px-2.5 py-1 font-medium text-[var(--emerald-action)]">
+                {homeContent.ctaForm.hours}
+              </p>
+            </div>
           </div>
 
           {homeContent.footer.columns.map((col) => (

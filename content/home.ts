@@ -279,8 +279,9 @@ export const homeContent = {
     headlineHighlight: "Lorem ipsum dolor.",
     description:
       "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
-    phone: "+00 (000) 000-0000",
-    email: "hello@example.com",
+    phone: "[Phone number – to be supplied]",
+    email: "[Email address – to be supplied]",
+    hours: "[Opening hours – to be supplied]",
     services: ["SEO", "PPC", "GEO", "Social media", "Web design"],
     submitLabel: "Get my free audit →",
     note: "We reply within one business day.",
