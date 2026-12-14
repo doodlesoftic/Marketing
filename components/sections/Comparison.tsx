@@ -3,28 +3,38 @@ import { homeContent } from "@/content/home";
 
 export function Comparison() {
   return (
-    <section className="bg-[var(--white)] py-14 md:py-20">
+    <section className="bg-[var(--ink)] py-14 text-[var(--white)] md:py-20">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[1008px]">
-          <h2 className="type-h2 text-center text-[var(--ink)]">
-            <span className="block">{homeContent.comparison.headlineLine1}</span>
-            <span className="block text-[var(--emerald-head)]">
-              {homeContent.comparison.headlineLine2}
-            </span>
-          </h2>
+          <div className="mx-auto max-w-[680px] text-center">
+            <h2 className="type-h2 text-[var(--white)]">
+              <span className="block">{homeContent.comparison.headlineLine1}</span>
+              <span className="block text-[var(--emerald)]">
+                {homeContent.comparison.headlineLine2}
+              </span>
+            </h2>
+            <p className="type-body mt-4 text-[#D1D1D9]">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+          </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.3fr]">
-            <div className="rounded-[20px] border border-[var(--line)] bg-[var(--white)] p-7 md:p-8">
-              <h3 className="type-h3 text-[var(--muted)]">
+          <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-[24px] border border-[#2A2A33] shadow-[0_24px_60px_rgba(0,0,0,0.4)] lg:grid-cols-[1fr_1.3fr]">
+            {/* Left: Dark muted panel */}
+            <div className="bg-[#14141B] p-7 md:p-9">
+              <h3 className="text-[20px] font-extrabold text-[#D1D1D9]">
                 {homeContent.comparison.leftTitle}
               </h3>
-              <ul className="mt-6 divide-y divide-[var(--line)]">
+              <ul className="mt-6 flex flex-col gap-4">
                 {homeContent.comparison.leftItems.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 py-3.5 text-[16px] text-[var(--muted)]"
+                    className="flex items-start gap-3.5 text-[16px] leading-[1.55] text-[#A1A1AA]"
                   >
-                    <span aria-hidden="true" className="font-bold text-[var(--muted)]">
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2A2A33] text-[12px] font-bold text-[#A1A1AA]"
+                    >
                       ✕
                     </span>
                     <span>{item}</span>
@@ -33,17 +43,21 @@ export function Comparison() {
               </ul>
             </div>
 
-            <div className="rounded-[20px] bg-[var(--ink)] p-7 text-[var(--white)] md:p-8">
-              <h3 className="type-h3 text-[var(--white)]">
+            {/* Right: Elevated white panel */}
+            <div className="bg-[var(--white)] p-7 text-[var(--ink)] md:p-9">
+              <h3 className="text-[20px] font-extrabold text-[var(--ink)]">
                 {homeContent.comparison.rightTitle}
               </h3>
-              <ul className="mt-6 divide-y divide-[#2A2A33]">
+              <ul className="mt-6 flex flex-col gap-4">
                 {homeContent.comparison.rightItems.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 py-3.5 text-[16px] font-medium text-[var(--white)]"
+                    className="flex items-start gap-3.5 text-[16px] font-semibold leading-[1.55] text-[var(--ink)]"
                   >
-                    <span aria-hidden="true" className="font-bold text-[var(--emerald)]">
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--emerald-tint)] text-[12px] font-extrabold text-[var(--emerald-action)]"
+                    >
                       ✓
                     </span>
                     <span>{item}</span>
