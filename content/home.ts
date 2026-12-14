@@ -128,29 +128,29 @@ export const homeContent = {
     headline: "Lorem ipsum dolor sit amet",
     cards: [
       {
-        image: "/images/case-01.svg",
+        image: "/images/services-spotlight.jpg",
         caption: "SEO · B2B & SaaS",
         metric: "+000%",
         title: "Lorem ipsum dolor sit amet consectetur adipiscing elit",
       },
       {
-        image: "/images/case-02.svg",
+        image: "/images/service-geo.jpg",
         caption: "PPC · Retail & D2C",
         metric: "0.0x",
         title: "Sed do eiusmod tempor incididunt ut labore et dolore",
       },
       {
-        image: "/images/case-03.svg",
+        image: "/images/service-email.jpg",
         caption: "GEO · Healthcare",
         metric: "00+",
         title: "Ut enim ad minim veniam quis nostrud exercitation",
       },
     ],
     stats: [
-      { value: 0, suffix: "+", label: "Years in business" },
-      { value: 0, suffix: "+", label: "Projects delivered" },
-      { value: 0, prefix: "$", suffix: "M+", label: "Client revenue" },
-      { value: 0.0, decimals: 1, suffix: "/5", label: "Average rating" },
+      { value: 10, suffix: "+", label: "Years in business" },
+      { value: 120, suffix: "+", label: "Projects delivered" },
+      { value: 15, prefix: "$", suffix: "M+", label: "Client revenue" },
+      { value: 4.9, decimals: 1, suffix: "/5", label: "Average rating" },
     ],
   },
   comparison: {
