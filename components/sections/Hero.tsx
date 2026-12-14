@@ -60,15 +60,34 @@ export function Hero() {
   }
 
   return (
-    <section className="bg-[var(--ink)] pt-12 pb-14 text-[var(--white)] md:pt-16 md:pb-20">
-      <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+    <section className="relative overflow-hidden bg-[var(--ink)] pt-12 pb-16 text-[var(--white)] md:pt-20 md:pb-24">
+      {/* Subtle architectural grid & emerald ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "radial-gradient(#FFFFFF 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-[var(--emerald)] opacity-15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[var(--emerald-action)] opacity-15 blur-3xl"
+      />
+
+      <div className="container-page relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
         {/* Left: Dark-theme value proposition */}
         <div className="flex min-w-0 flex-col items-start gap-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2A2A33] bg-[#16161D] px-3.5 py-1.5 text-[14px] font-semibold text-[var(--emerald-on-ink)]">
-            <span
-              className="h-2 w-2 shrink-0 rounded-full bg-[var(--emerald)]"
-              aria-hidden="true"
-            />
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#2A2A33] bg-[#14141B] px-4 py-1.5 text-[13px] font-semibold text-[var(--emerald-on-ink)]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--emerald)] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--emerald)]" />
+            </span>
             <span>{homeContent.hero.pill}</span>
           </div>
 
@@ -83,9 +102,43 @@ export function Hero() {
             {homeContent.hero.lead}
           </p>
 
-          {/* Proof pills */}
-          <div className="grid w-full max-w-[540px] grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="flex items-center gap-3 rounded-[14px] border border-[#2A2A33] bg-[#16161D] px-4 py-3">
+          {/* 3-metric bar */}
+          <div className="grid w-full max-w-[540px] grid-cols-3 gap-3">
+            <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
+              <p className="text-[22px] font-extrabold leading-none text-[var(--emerald)] sm:text-[26px]">
+                0.0x
+              </p>
+              <p className="mt-1.5 text-[12px] font-medium text-[#A1A1AA]">
+                Avg. return
+              </p>
+            </div>
+            <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
+              <p className="text-[22px] font-extrabold leading-none text-[var(--white)] sm:text-[26px]">
+                00+
+              </p>
+              <p className="mt-1.5 text-[12px] font-medium text-[#A1A1AA]">
+                Lorem teams
+              </p>
+            </div>
+            <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
+              <p className="text-[22px] font-extrabold leading-none text-[var(--white)] sm:text-[26px]">
+                00%
+              </p>
+              <p className="mt-1.5 text-[12px] font-medium text-[#A1A1AA]">
+                Retention
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 pt-1">
+            <a
+              href={homeContent.hero.secondaryCta.href}
+              className="inline-flex min-h-[44px] items-center rounded-[12px] border border-[#2A2A33] bg-[#14141B] px-5 text-[15px] font-bold text-[var(--white)] transition-colors duration-200 hover:border-[var(--emerald)] hover:text-[var(--emerald)]"
+            >
+              {homeContent.hero.secondaryCta.label} →
+            </a>
+
+            <div className="flex items-center gap-2">
               <div
                 className="flex items-center gap-0.5 text-[var(--emerald)]"
                 aria-label="5 out of 5 stars"
@@ -103,187 +156,171 @@ export function Hero() {
                   </svg>
                 ))}
               </div>
-              <span className="text-[14px] font-semibold text-[var(--white)]">
-                00+ lorem reviews
+              <span className="text-[13px] font-semibold text-[#D1D1D9]">
+                00+ verified reviews
               </span>
             </div>
-
-            <div className="flex items-center gap-3 rounded-[14px] border border-[#2A2A33] bg-[#16161D] px-4 py-3">
-              <span className="text-[18px] font-extrabold text-[var(--emerald)]">
-                0.0x
-              </span>
-              <span className="text-[14px] font-semibold text-[#D1D1D9]">
-                Average client return
-              </span>
-            </div>
-          </div>
-
-          <div className="pt-1">
-            <a
-              href={homeContent.hero.secondaryCta.href}
-              className="inline-flex min-h-[44px] items-center text-[16px] font-semibold text-[var(--emerald-on-ink)] hover:underline"
-            >
-              {homeContent.hero.secondaryCta.label} →
-            </a>
           </div>
         </div>
 
         {/* Right: Elevated white audit form card */}
-        <div className="relative mt-4 min-w-0 lg:mt-0">
-          <div className="rounded-[24px] border border-[var(--line)] bg-[var(--white)] p-6 text-[var(--ink)] shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-8">
-            {/* Overlapping avatars */}
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex -space-x-2.5" aria-hidden="true">
-                {AVATAR_TONES.map((tone, idx) => (
-                  <span
-                    key={idx}
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--white)] text-[12px] font-bold ${tone}`}
-                  >
-                    0{idx + 1}
-                  </span>
-                ))}
+        <div className="relative min-w-0">
+          <div className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--white)] text-[var(--ink)] shadow-[0_28px_70px_rgba(0,0,0,0.45)]">
+            <div className="h-1.5 w-full bg-[var(--emerald)]" />
+            <div className="p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex -space-x-2.5" aria-hidden="true">
+                  {AVATAR_TONES.map((tone, idx) => (
+                    <span
+                      key={idx}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--white)] text-[12px] font-bold ${tone}`}
+                    >
+                      0{idx + 1}
+                    </span>
+                  ))}
+                </div>
+                <span className="rounded-full bg-[var(--emerald-tint)] px-3 py-1 text-[12px] font-bold text-[var(--emerald-action)]">
+                  Free Audit
+                </span>
               </div>
-              <span className="rounded-full bg-[var(--emerald-tint)] px-3 py-1 text-[12px] font-bold text-[var(--emerald-action)]">
-                Free Audit
-              </span>
-            </div>
 
-            <h2 className="mt-4 text-[24px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[var(--ink)]">
-              Ready to outperform?
-            </h2>
-            <p className="mt-1.5 text-[15px] text-[var(--body)]">
-              {homeContent.hero.proof}
-            </p>
+              <h2 className="mt-4 text-[24px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[var(--ink)]">
+                Ready to outperform?
+              </h2>
+              <p className="mt-1.5 text-[15px] text-[var(--body)]">
+                {homeContent.hero.proof}
+              </p>
 
-            {status === "success" ? (
-              <div className="mt-6 rounded-[16px] bg-[var(--emerald-tint)] p-6 text-center">
-                <p className="text-[18px] font-extrabold text-[var(--ink)]">
-                  Audit request received
-                </p>
-                <p className="mt-1.5 text-[15px] text-[var(--body)]">
-                  We will review your site and reply within one business day.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
-                {/* Honeypot */}
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="hero-company-hp">Company</label>
-                  <input
-                    id="hero-company-hp"
-                    name="company"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="hero-name"
-                      className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
-                    >
-                      Full name
-                    </label>
-                    <input
-                      id="hero-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Alex Morgan"
-                      className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
-                    />
-                    {errors.name && (
-                      <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.name}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="hero-email"
-                      className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
-                    >
-                      Work email
-                    </label>
-                    <input
-                      id="hero-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alex@company.com"
-                      className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
-                    />
-                    {errors.email && (
-                      <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.email}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="hero-website"
-                      className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
-                    >
-                      Website
-                    </label>
-                    <input
-                      id="hero-website"
-                      type="url"
-                      value={website}
-                      onChange={(e) => setWebsite(e.target.value)}
-                      placeholder="https://company.com"
-                      className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
-                    />
-                    {errors.website && (
-                      <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.website}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="hero-service"
-                      className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
-                    >
-                      Primary goal
-                    </label>
-                    <select
-                      id="hero-service"
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="h-11 w-full rounded-[10px] border border-[var(--line)] bg-[var(--white)] px-3 text-[15px] text-[var(--ink)]"
-                    >
-                      {homeContent.ctaForm.services.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {status === "error" && serverError && (
-                  <p role="alert" className="text-[13px] font-medium text-[#B91C1C]">
-                    {serverError}
+              {status === "success" ? (
+                <div className="mt-6 rounded-[16px] bg-[var(--emerald-tint)] p-6 text-center">
+                  <p className="text-[18px] font-extrabold text-[var(--ink)]">
+                    Audit request received
                   </p>
-                )}
+                  <p className="mt-1.5 text-[15px] text-[var(--body)]">
+                    We will review your site and reply within one business day.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
+                  {/* Honeypot */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="hero-company-hp">Company</label>
+                    <input
+                      id="hero-company-hp"
+                      name="company"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="btn-primary mt-1 w-full disabled:opacity-60"
-                >
-                  {status === "loading" ? "Sending..." : homeContent.hero.primaryCta.label}
-                </button>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="hero-name"
+                        className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
+                      >
+                        Full name
+                      </label>
+                      <input
+                        id="hero-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Alex Morgan"
+                        className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
+                      />
+                      {errors.name && (
+                        <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.name}</p>
+                      )}
+                    </div>
 
-                <p className="text-center text-[13px] text-[var(--muted)]">
-                  {homeContent.ctaForm.note}
-                </p>
-              </form>
-            )}
+                    <div>
+                      <label
+                        htmlFor="hero-email"
+                        className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
+                      >
+                        Work email
+                      </label>
+                      <input
+                        id="hero-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="alex@company.com"
+                        className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.email}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="hero-website"
+                        className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
+                      >
+                        Website
+                      </label>
+                      <input
+                        id="hero-website"
+                        type="url"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                        placeholder="https://company.com"
+                        className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
+                      />
+                      {errors.website && (
+                        <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.website}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="hero-service"
+                        className="mb-1.5 block text-[13px] font-semibold text-[var(--ink)]"
+                      >
+                        Primary goal
+                      </label>
+                      <select
+                        id="hero-service"
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        className="h-11 w-full rounded-[10px] border border-[var(--line)] bg-[var(--white)] px-3 text-[15px] text-[var(--ink)]"
+                      >
+                        {homeContent.ctaForm.services.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {status === "error" && serverError && (
+                    <p role="alert" className="text-[13px] font-medium text-[#B91C1C]">
+                      {serverError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="btn-primary mt-1 w-full disabled:opacity-60"
+                  >
+                    {status === "loading" ? "Sending..." : homeContent.hero.primaryCta.label}
+                  </button>
+
+                  <p className="text-center text-[13px] text-[var(--muted)]">
+                    {homeContent.ctaForm.note}
+                  </p>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>
