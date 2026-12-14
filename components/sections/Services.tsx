@@ -1,8 +1,25 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { homeContent } from "@/content/home";
 
+const SERVICE_ICONS: Record<string, string> = {
+  seo: "M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z",
+  ppc: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+  geo: "M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.5 2.7 4 6.2 4 10s-1.5 7.3-4 10m0-20c-2.5 2.7-4 6.2-4 10s1.5 7.3 4 10M2 12h20",
+  social: "M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zm12 7a3 3 0 100-6 3 3 0 000 6zM8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98",
+  email: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm18 2l-10 7L2 6",
+  web: "M3 5h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2zm0 4h20",
+};
+
 export function Services() {
+  const [activeId, setActiveId] = useState<string>(homeContent.services.items[0].id);
+  const activeService =
+    homeContent.services.items.find((s) => s.id === activeId) ??
+    homeContent.services.items[0];
+
   return (
     <section id="services" className="bg-[var(--mist)] py-14 md:py-20">
       <Reveal className="container-page">
@@ -20,39 +37,127 @@ export function Services() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {homeContent.services.items.map((service) => (
-            <article
-              key={service.id}
-              className={`flex h-full flex-col overflow-hidden rounded-[20px] bg-[var(--white)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(12,12,16,0.08)] ${
-                service.featured
-                  ? "border-2 border-[var(--emerald)]"
-                  : "border border-[var(--line)]"
-              }`}
-            >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--line)]">
-                <Image
-                  src={service.image}
-                  alt={`${service.title} service illustration`}
-                  width={400}
-                  height={250}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-7">
-                <h3 className="type-h3 text-[var(--ink)]">{service.title}</h3>
-                <p className="mt-2.5 flex-1 text-[16px] leading-[1.65] text-[var(--body)]">
-                  {service.description}
-                </p>
-                <a
-                  href="#audit"
-                  className="mt-5 inline-flex min-h-[44px] items-center text-[16px] font-semibold text-[var(--emerald-action)] hover:underline"
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          {/* Left: Interactive service list */}
+          <div className="flex flex-col gap-3.5">
+            {homeContent.services.items.map((service) => {
+              const isActive = service.id === activeId;
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => setActiveId(service.id)}
+                  className={`group flex w-full items-center justify-between gap-4 rounded-[16px] bg-[var(--white)] p-5 text-left transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,12,16,0.06)] ${
+                    isActive
+                      ? "border-2 border-[var(--emerald)] shadow-[0_12px_28px_rgba(12,12,16,0.06)]"
+                      : "border border-[var(--line)]"
+                  }`}
                 >
-                  {service.linkLabel}
+                  <div className="flex min-w-0 items-center gap-4">
+                    <span
+                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] ${
+                        isActive
+                          ? "bg-[var(--emerald-action)] text-[var(--white)]"
+                          : "bg-[var(--ink)] text-[var(--emerald)]"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d={SERVICE_ICONS[service.id] ?? SERVICE_ICONS.seo} />
+                      </svg>
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-[18px] font-extrabold text-[var(--ink)]">
+                          {service.title}
+                        </h3>
+                        {service.featured && (
+                          <span className="rounded-full bg-[var(--emerald-tint)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--emerald-action)]">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 line-clamp-1 text-[15px] text-[var(--body)]">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[16px] font-bold transition-colors duration-200 ${
+                      isActive
+                        ? "bg-[var(--emerald)] text-[var(--ink)]"
+                        : "bg-[var(--emerald-tint)] text-[var(--emerald-action)] group-hover:bg-[var(--emerald)] group-hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    →
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Dark spotlight card with AI-generated image */}
+          <div className="flex flex-col overflow-hidden rounded-[24px] bg-[var(--ink)] text-[var(--white)]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src="/images/services-spotlight.jpg"
+                alt={`${activeService.title} performance spotlight`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover"
+              />
+              <div className="absolute top-4 left-4 rounded-[12px] bg-[var(--emerald)] px-3.5 py-2 text-[var(--ink)]">
+                <p className="text-[22px] font-extrabold leading-none">0.0x</p>
+                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.06em]">
+                  Avg. return
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between p-7">
+              <div>
+                <p className="type-eyebrow text-[var(--emerald-on-ink)]">
+                  {activeService.title}
+                </p>
+                <h3 className="mt-2 text-[22px] font-extrabold leading-[1.35] text-[var(--white)]">
+                  Lorem ipsum dolor sit amet consectetur
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-[#A1A1AA]">
+                  {activeService.description}
+                </p>
+
+                <div className="mt-5 rounded-[14px] border border-[#2A2A33] bg-[#16161D] p-4">
+                  <p className="text-[14px] font-semibold text-[var(--white)]">
+                    <span className="text-[var(--emerald)]">+000%</span> lorem ipsum
+                    metric in 00 months
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#2A2A33] pt-5">
+                <span className="text-[14px] text-[#A1A1AA]">
+                  00+ lorem case studies
+                </span>
+                <a
+                  href="#work"
+                  className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-[var(--emerald)] hover:underline"
+                >
+                  See all case studies →
                 </a>
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
         </div>
       </Reveal>
     </section>
