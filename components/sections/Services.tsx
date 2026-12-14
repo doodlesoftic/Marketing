@@ -111,7 +111,7 @@ export function Services() {
           <div className="flex flex-col overflow-hidden rounded-[24px] bg-[var(--ink)] text-[var(--white)]">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
-                src="/images/services-spotlight.jpg"
+                src={activeService.image}
                 alt={`${activeService.title} performance spotlight`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"

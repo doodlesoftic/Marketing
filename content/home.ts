@@ -44,7 +44,7 @@ export const homeContent = {
         description:
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
         linkLabel: "Explore SEO →",
-        image: "/images/service-seo.svg",
+        image: "/images/services-spotlight.jpg",
         featured: false,
       },
       {
