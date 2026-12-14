@@ -62,7 +62,7 @@ export const homeContent = {
         description:
           "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
         linkLabel: "Explore GEO →",
-        image: "/images/service-geo.svg",
+        image: "/images/service-geo.jpg",
         featured: true,
       },
       {
@@ -80,7 +80,7 @@ export const homeContent = {
         description:
           "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.",
         linkLabel: "Explore Email & SMS →",
-        image: "/images/service-email.svg",
+        image: "/images/service-email.jpg",
         featured: false,
       },
       {
