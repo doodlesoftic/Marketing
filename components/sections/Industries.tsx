@@ -3,14 +3,14 @@ import { Reveal } from "@/components/Reveal";
 import { homeContent } from "@/content/home";
 
 const INDUSTRY_IMAGES: Record<string, string> = {
-  Automotive: "/images/service-ppc.svg",
-  "B2B & SaaS": "/images/services-spotlight.jpg",
-  Education: "/images/service-geo.jpg",
-  "Home Services": "/images/service-web.svg",
-  Healthcare: "/images/service-email.jpg",
-  Legal: "/images/service-social.svg",
-  "Real Estate": "/images/geo-spotlight.svg",
-  "Retail & D2C": "/images/services-spotlight.jpg",
+  Automotive: "/images/ind-automotive.jpg",
+  "B2B & SaaS": "/images/ind-b2b.jpg",
+  Education: "/images/ind-education.jpg",
+  "Home Services": "/images/ind-home-services.jpg",
+  Healthcare: "/images/ind-healthcare.jpg",
+  Legal: "/images/ind-legal.jpg",
+  "Real Estate": "/images/ind-real-estate.jpg",
+  "Retail & D2C": "/images/ind-retail.jpg",
 };
 
 export function Industries() {
