@@ -1,0 +1,72 @@
+<svg width="576" height="460" viewBox="0 0 576 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="576" height="460" rx="24" fill="#F7F7F8"/>
+  <rect x="0.5" y="0.5" width="575" height="459" rx="23.5" stroke="#E8E8EC"/>
+
+  <!-- Top window bar -->
+  <rect x="24" y="24" width="528" height="412" rx="16" fill="#FFFFFF" stroke="#E8E8EC"/>
+  <circle cx="48" cy="48" r="5" fill="#E8E8EC"/>
+  <circle cx="66" cy="48" r="5" fill="#E8E8EC"/>
+  <circle cx="84" cy="48" r="5" fill="#E8E8EC"/>
+  <line x1="24" y1="72" x2="552" y2="72" stroke="#E8E8EC"/>
+
+  <!-- KPI row -->
+  <rect x="44" y="92" width="152" height="84" rx="12" fill="#F7F7F8" stroke="#E8E8EC"/>
+  <rect x="58" y="108" width="64" height="8" rx="4" fill="#6B6B76" fill-opacity="0.35"/>
+  <text x="58" y="148" fill="#0C0C10" font-family="system-ui, sans-serif" font-size="24" font-weight="800">0.0x</text>
+  <rect x="132" y="132" width="48" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="142" y="146" fill="#047857" font-family="system-ui, sans-serif" font-size="11" font-weight="700">+00%</text>
+
+  <rect x="212" y="92" width="152" height="84" rx="12" fill="#F7F7F8" stroke="#E8E8EC"/>
+  <rect x="226" y="108" width="72" height="8" rx="4" fill="#6B6B76" fill-opacity="0.35"/>
+  <text x="226" y="148" fill="#0C0C10" font-family="system-ui, sans-serif" font-size="24" font-weight="800">000+</text>
+  <rect x="300" y="132" width="48" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="310" y="146" fill="#047857" font-family="system-ui, sans-serif" font-size="11" font-weight="700">+00%</text>
+
+  <rect x="380" y="92" width="152" height="84" rx="12" fill="#0C0C10"/>
+  <rect x="394" y="108" width="68" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.35"/>
+  <text x="394" y="148" fill="#10B981" font-family="system-ui, sans-serif" font-size="24" font-weight="800">00%</text>
+  <rect x="468" y="132" width="48" height="20" rx="10" fill="#10B981" fill-opacity="0.2"/>
+  <text x="478" y="146" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">GEO</text>
+
+  <!-- Main chart area -->
+  <rect x="44" y="196" width="320" height="216" rx="12" fill="#FFFFFF" stroke="#E8E8EC"/>
+  <rect x="62" y="214" width="96" height="10" rx="5" fill="#0C0C10" fill-opacity="0.8"/>
+  <rect x="62" y="232" width="140" height="7" rx="3.5" fill="#6B6B76" fill-opacity="0.35"/>
+
+  <!-- Grid lines -->
+  <line x1="62" y1="270" x2="346" y2="270" stroke="#E8E8EC" stroke-dasharray="4 4"/>
+  <line x1="62" y1="310" x2="346" y2="310" stroke="#E8E8EC" stroke-dasharray="4 4"/>
+  <line x1="62" y1="350" x2="346" y2="350" stroke="#E8E8EC" stroke-dasharray="4 4"/>
+  <line x1="62" y1="390" x2="346" y2="390" stroke="#E8E8EC"/>
+
+  <!-- Bars -->
+  <rect x="76" y="344" width="24" height="46" rx="6" fill="#E8E8EC"/>
+  <rect x="118" y="326" width="24" height="64" rx="6" fill="#E8E8EC"/>
+  <rect x="160" y="308" width="24" height="82" rx="6" fill="#E8E8EC"/>
+  <rect x="202" y="294" width="24" height="96" rx="6" fill="#10B981" fill-opacity="0.45"/>
+  <rect x="244" y="274" width="24" height="116" rx="6" fill="#10B981" fill-opacity="0.75"/>
+  <rect x="286" y="252" width="24" height="138" rx="6" fill="#047857"/>
+
+  <!-- Right channel list -->
+  <rect x="380" y="196" width="152" height="216" rx="12" fill="#F7F7F8" stroke="#E8E8EC"/>
+  <rect x="396" y="214" width="76" height="10" rx="5" fill="#0C0C10" fill-opacity="0.8"/>
+
+  <rect x="396" y="240" width="120" height="34" rx="8" fill="#FFFFFF" stroke="#E8E8EC"/>
+  <circle cx="412" cy="257" r="5" fill="#047857"/>
+  <rect x="424" y="253" width="44" height="8" rx="4" fill="#0C0C10" fill-opacity="0.7"/>
+  <rect x="478" y="253" width="26" height="8" rx="4" fill="#10B981"/>
+
+  <rect x="396" y="284" width="120" height="34" rx="8" fill="#FFFFFF" stroke="#E8E8EC"/>
+  <circle cx="412" cy="301" r="5" fill="#10B981"/>
+  <rect x="424" y="297" width="40" height="8" rx="4" fill="#0C0C10" fill-opacity="0.7"/>
+  <rect x="478" y="297" width="26" height="8" rx="4" fill="#10B981"/>
+
+  <rect x="396" y="328" width="120" height="34" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+  <circle cx="412" cy="345" r="5" fill="#047857"/>
+  <rect x="424" y="341" width="44" height="8" rx="4" fill="#047857"/>
+  <rect x="478" y="341" width="26" height="8" rx="4" fill="#047857"/>
+
+  <rect x="396" y="372" width="120" height="26" rx="8" fill="#FFFFFF" stroke="#E8E8EC"/>
+  <circle cx="412" cy="385" r="4" fill="#6B6B76"/>
+  <rect x="424" y="381" width="52" height="8" rx="4" fill="#6B6B76" fill-opacity="0.45"/>
+</svg>
