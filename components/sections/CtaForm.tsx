@@ -1,0 +1,208 @@
+"use client";
+
+import { useState } from "react";
+import { Reveal } from "@/components/Reveal";
+import { homeContent } from "@/content/home";
+
+export function CtaForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
+  const [service, setService] = useState<string>(homeContent.ctaForm.services[0]);
+  const [company, setCompany] = useState(""); // honeypot
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [serverError, setServerError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const nextErrors: Record<string, string> = {};
+
+    if (!name.trim()) nextErrors.name = "Please enter your full name.";
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = "Please enter a valid work email.";
+    }
+    if (!website.trim()) nextErrors.website = "Please enter your website URL.";
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    setServerError("");
+    setStatus("loading");
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, website, service, company }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Something went wrong. Please try again.");
+      }
+
+      setStatus("success");
+    } catch (err) {
+      setStatus("error");
+      setServerError(
+        err instanceof Error ? err.message : "Something went wrong. Please try again."
+      );
+    }
+  }
+
+  return (
+    <section id="audit" className="bg-[var(--white)] py-14 md:py-20">
+      <Reveal className="container-page">
+        <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[var(--ink)] p-6 text-[var(--white)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-16">
+          <div className="flex min-w-0 flex-col items-start">
+            <h2 className="type-h2 text-[var(--white)]">
+              {homeContent.ctaForm.headlineStart}{" "}
+              <span className="text-[var(--emerald)]">
+                {homeContent.ctaForm.headlineHighlight}
+              </span>
+            </h2>
+            <p className="type-body mt-4 text-[#D1D1D9]">
+              {homeContent.ctaForm.description}
+            </p>
+            <div className="mt-8 flex flex-col gap-2 text-[16px] text-[#A1A1AA]">
+              <p>{homeContent.ctaForm.phone}</p>
+              <p>{homeContent.ctaForm.email}</p>
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-[20px] bg-[var(--white)] p-6 text-[var(--ink)] sm:p-8">
+            {status === "success" ? (
+              <div className="py-8 text-center">
+                <p className="text-[20px] font-extrabold text-[var(--ink)]">
+                  Audit request received
+                </p>
+                <p className="mt-2 text-[16px] text-[var(--body)]">
+                  Thank you. We will review your site and reply within one business day.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+                {/* Honeypot */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="company-hp">Company</label>
+                  <input
+                    id="company-hp"
+                    name="company"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="lead-name"
+                    className="mb-1.5 block text-[14px] font-semibold text-[var(--ink)]"
+                  >
+                    Full name
+                  </label>
+                  <input
+                    id="lead-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Alex Morgan"
+                    className="h-12 w-full rounded-[10px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-[13px] text-[#B91C1C]">{errors.name}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="lead-email"
+                    className="mb-1.5 block text-[14px] font-semibold text-[var(--ink)]"
+                  >
+                    Work email
+                  </label>
+                  <input
+                    id="lead-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="alex@company.com"
+                    className="h-12 w-full rounded-[10px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-[13px] text-[#B91C1C]">{errors.email}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="lead-website"
+                    className="mb-1.5 block text-[14px] font-semibold text-[var(--ink)]"
+                  >
+                    Website
+                  </label>
+                  <input
+                    id="lead-website"
+                    type="url"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    placeholder="https://company.com"
+                    className="h-12 w-full rounded-[10px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
+                  />
+                  {errors.website && (
+                    <p className="mt-1 text-[13px] text-[#B91C1C]">{errors.website}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="lead-service"
+                    className="mb-1.5 block text-[14px] font-semibold text-[var(--ink)]"
+                  >
+                    Service
+                  </label>
+                  <select
+                    id="lead-service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className="h-12 w-full rounded-[10px] border border-[var(--line)] bg-[var(--white)] px-3.5 text-[16px] text-[var(--ink)]"
+                  >
+                    {homeContent.ctaForm.services.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {status === "error" && serverError && (
+                  <p role="alert" className="text-[14px] font-medium text-[#B91C1C]">
+                    {serverError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="btn-primary mt-2 w-full disabled:opacity-60"
+                >
+                  {status === "loading" ? "Sending..." : homeContent.ctaForm.submitLabel}
+                </button>
+
+                <p className="text-center text-[13px] text-[var(--muted)]">
+                  {homeContent.ctaForm.note}
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

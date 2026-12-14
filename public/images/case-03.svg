@@ -1,0 +1,9 @@
+<svg width="400" height="250" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="250" fill="#F7F7F8"/>
+  <rect x="24" y="24" width="352" height="202" rx="14" fill="#FFFFFF" stroke="#E8E8EC"/>
+  <rect x="44" y="44" width="76" height="22" rx="11" fill="#ECFDF5"/>
+  <text x="82" y="59" text-anchor="middle" fill="#047857" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CASE 03</text>
+  <path d="M48 188 L112 156 L176 164 L240 120 L304 92 L352 68" stroke="#047857" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="352" cy="68" r="6" fill="#10B981"/>
+  <line x1="44" y1="200" x2="356" y2="200" stroke="#E8E8EC"/>
+</svg>

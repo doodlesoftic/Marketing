@@ -1,0 +1,20 @@
+<svg width="560" height="480" viewBox="0 0 560 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="480" rx="24" fill="#16161D"/>
+  <rect x="0.5" y="0.5" width="559" height="479" rx="23.5" stroke="#2A2A33"/>
+  <rect x="36" y="36" width="488" height="72" rx="14" fill="#0C0C10" stroke="#2A2A33"/>
+  <circle cx="68" cy="72" r="12" fill="#10B981" fill-opacity="0.2"/>
+  <circle cx="68" cy="72" r="5" fill="#10B981"/>
+  <rect x="96" y="64" width="220" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="36" y="132" width="488" height="312" rx="16" fill="#0C0C10" stroke="#2A2A33"/>
+  <rect x="64" y="164" width="120" height="26" rx="13" fill="#10B981" fill-opacity="0.16"/>
+  <text x="124" y="181" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">AI CITATION</text>
+  <rect x="64" y="210" width="360" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="64" y="236" width="310" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="64" y="258" width="270" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="64" y="302" width="204" height="108" rx="12" fill="#16161D" stroke="#10B981"/>
+  <text x="84" y="342" fill="#10B981" font-family="system-ui, sans-serif" font-size="28" font-weight="800">00%</text>
+  <rect x="84" y="362" width="110" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.45"/>
+  <rect x="292" y="302" width="204" height="108" rx="12" fill="#16161D" stroke="#2A2A33"/>
+  <text x="312" y="342" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="28" font-weight="800">0.0x</text>
+  <rect x="312" y="362" width="110" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.45"/>
+</svg>
