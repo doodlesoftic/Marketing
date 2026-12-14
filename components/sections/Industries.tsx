@@ -3,7 +3,7 @@ import { homeContent } from "@/content/home";
 
 export function Industries() {
   return (
-    <section id="industries" className="bg-[var(--mist)] py-14 md:py-20">
+    <section id="industries" className="bg-[var(--white)] py-14 md:py-20">
       <Reveal className="container-page">
         <h2 className="type-h2 text-center text-[var(--ink)]">
           {homeContent.industries.headline}

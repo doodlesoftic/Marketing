@@ -3,7 +3,7 @@ import { homeContent } from "@/content/home";
 
 export function Faq() {
   return (
-    <section id="faq" className="bg-[var(--mist)] py-14 md:py-20">
+    <section id="faq" className="bg-[var(--white)] py-14 md:py-20">
       <Reveal className="container-page grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_2fr] lg:gap-12">
         <div className="min-w-0">
           <h2 className="type-h2 text-[var(--ink)]">

@@ -3,7 +3,7 @@ import { homeContent } from "@/content/home";
 
 export function Comparison() {
   return (
-    <section className="bg-[var(--mist)] py-14 md:py-20">
+    <section className="bg-[var(--white)] py-14 md:py-20">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[1008px]">
           <h2 className="type-h2 text-center text-[var(--ink)]">
