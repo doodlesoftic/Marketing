@@ -14,7 +14,7 @@ export const homeContent = {
     },
   },
   hero: {
-    pill: "SEO · PPC · GEO · Social · Web",
+    pill: "Lorem ipsum · Dolor sit amet",
     headlineStart: "Lorem ipsum dolor sit amet",
     headlineHighlight: "consectetur elit",
     lead: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",

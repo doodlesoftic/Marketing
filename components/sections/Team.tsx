@@ -45,8 +45,8 @@ export function Team() {
         <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-[var(--line)] shadow-[0_24px_60px_rgba(12,12,16,0.08)]">
           <div className="relative aspect-[16/10] w-full">
             <Image
-              src="/images/services-spotlight.jpg"
-              alt="Marketing agency team workspace"
+              src="/images/team-photo.jpg"
+              alt="Marketing agency team collaborating"
               fill
               sizes="(max-width: 1024px) 100vw, 720px"
               className="object-cover"
@@ -57,7 +57,7 @@ export function Team() {
             <div className="flex items-center gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--emerald)]" />
               <p className="text-[14px] font-semibold text-[var(--white)]">
-                SEO · PPC · GEO · Social · Email &amp; SMS · Web
+                Lorem ipsum · Dolor sit amet · Consectetur
               </p>
             </div>
             <span className="text-[13px] font-bold text-[var(--emerald)]">
