@@ -26,30 +26,30 @@ export function IndustryCard({
       className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-black/[0.08] bg-[var(--white)] transition-[transform,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--emerald-action)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--emerald-head)] [@media(hover:hover)]:hover:shadow-[0_18px_40px_rgba(12,12,16,0.08)]"
     >
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-[24px] font-semibold leading-[1.25] text-[var(--ink)]">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-[var(--ink)]">
             {title}
           </h3>
           <span
             aria-hidden="true"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--emerald-tint)] text-[18px] font-bold text-[var(--emerald-action)] transition-[background-color,color,transform] duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:bg-[var(--emerald-action)] [@media(hover:hover)]:group-hover:text-[var(--white)]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--emerald-tint)] text-[17px] font-bold text-[var(--emerald-action)] transition-[background-color,color,transform] duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:bg-[var(--emerald-action)] [@media(hover:hover)]:group-hover:text-[var(--white)]"
           >
             ↗
           </span>
         </div>
 
-        <p className="mt-3 text-[15px] leading-[1.6] text-[#4b5563]">
+        <p className="mt-2.5 text-[15px] leading-[1.55] text-[#4b5563]">
           {description}
         </p>
 
         <ul
-          className="mt-auto flex flex-wrap gap-2 pt-5"
+          className="mt-auto flex flex-wrap gap-1.5 pt-5"
           aria-label="Sub-categories"
         >
           {tags.map((tag) => (
             <li
               key={tag}
-              className="inline-flex items-center rounded-full border border-[var(--emerald)]/25 bg-[var(--emerald-tint)] px-2.5 py-1 text-[13px] font-semibold leading-none text-[var(--emerald-action)]"
+              className="inline-flex items-center whitespace-nowrap rounded-full border border-[var(--emerald)]/25 bg-[var(--emerald-tint)] px-2.5 py-1 text-[12.5px] font-semibold leading-none text-[var(--emerald-action)]"
             >
               {tag}
             </li>
