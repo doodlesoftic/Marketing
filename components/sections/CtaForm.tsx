@@ -58,41 +58,43 @@ export function CtaForm() {
   return (
     <section id="audit" className="bg-[var(--white)] py-14 md:py-20">
       <Reveal className="container-page">
-        <div className="relative grid grid-cols-1 items-start gap-10 overflow-hidden rounded-[24px] bg-[var(--ink)] p-6 text-[var(--white)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-16">
+        <div className="relative grid grid-cols-1 items-stretch gap-10 overflow-hidden rounded-[24px] bg-[var(--ink)] p-6 text-[var(--white)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[var(--emerald)] opacity-15 blur-3xl"
           />
-          <div className="flex min-w-0 flex-col items-start">
-            <h2 className="type-h2 text-[var(--white)]">
-              {homeContent.ctaForm.headlineStart}{" "}
-              <span className="text-[var(--emerald)]">
-                {homeContent.ctaForm.headlineHighlight}
-              </span>
-            </h2>
-            <p className="type-body mt-4 text-[#D1D1D9]">
-              {homeContent.ctaForm.description}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 text-[14px]">
-              <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
-                {homeContent.ctaForm.phone}
+          <div className="flex h-full min-w-0 flex-col justify-between">
+            <div>
+              <h2 className="type-h2 text-[var(--white)]">
+                {homeContent.ctaForm.headlineStart}{" "}
+                <span className="text-[var(--emerald)]">
+                  {homeContent.ctaForm.headlineHighlight}
+                </span>
+              </h2>
+              <p className="type-body mt-4 text-[#D1D1D9]">
+                {homeContent.ctaForm.description}
               </p>
-              <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
-                {homeContent.ctaForm.email}
-              </p>
-              <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
-                {homeContent.ctaForm.hours}
-              </p>
+              <div className="mt-6 flex flex-col gap-2.5 text-[14px]">
+                <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
+                  {homeContent.ctaForm.phone}
+                </p>
+                <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
+                  {homeContent.ctaForm.email}
+                </p>
+                <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
+                  {homeContent.ctaForm.hours}
+                </p>
+              </div>
             </div>
 
-            <div className="group relative mt-8 w-full overflow-hidden rounded-[16px] border border-[#10B981]/30 shadow-[0_16px_40px_rgba(16,185,129,0.18)]">
+            <div className="group relative mt-6 h-[180px] w-full overflow-hidden rounded-[16px] border border-[#10B981]/30 shadow-[0_16px_40px_rgba(16,185,129,0.18)] sm:h-[200px]">
               <Image
                 src="/images/cta-actions.jpg"
                 alt="Clear actions growth roadmap"
-                width={640}
-                height={360}
+                fill
+                sizes="(max-width: 1024px) 100vw, 520px"
                 loading="lazy"
-                className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
               <div
                 aria-hidden="true"
