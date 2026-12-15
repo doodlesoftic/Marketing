@@ -299,7 +299,7 @@ export function Testimonials() {
         </div>
       </Reveal>
 
-      {/* Full-bleed scroll-snap carousel with edge fades */}
+      {/* Full-bleed infinite left-to-right marquee with edge fades */}
       <div className="relative mt-10 w-full overflow-hidden">
         <div
           aria-hidden="true"
@@ -311,9 +311,9 @@ export function Testimonials() {
         />
         <div
           ref={scrollRef}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-2 transition-opacity duration-250 sm:px-12"
+          className="flex w-max gap-6 animate-marquee-ltr transition-opacity duration-250"
         >
-          {filtered.map((item, idx) => (
+          {[...filtered, ...filtered].map((item, idx) => (
             <TestimonialCard
               key={`${item.name}-${idx}`}
               item={item}
