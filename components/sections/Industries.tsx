@@ -44,7 +44,7 @@ export function Industries() {
                     <p className="mt-2 text-[14px] leading-[1.55] text-[var(--body)]">
                       Lorem ipsum dolor sit amet consectetur
                     </p>
-                    <p className="mt-2 text-[12px] font-medium text-[var(--muted)]">
+                    <p className="mt-2 text-[13px] font-medium text-[var(--muted)]">
                       {item.sub}
                     </p>
                   </div>
@@ -59,7 +59,7 @@ export function Industries() {
                   </div>
                 </div>
 
-                <div className="relative h-24 w-full overflow-hidden border-t border-[var(--line)] bg-[var(--ink)]">
+                <div className="relative h-28 w-full overflow-hidden border-t border-[var(--line)] bg-[var(--ink)]">
                   <Image
                     src={imgSrc}
                     alt={`${item.name} industry`}
@@ -67,6 +67,7 @@ export function Industries() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C10]/40 to-transparent" />
                 </div>
               </a>
             );

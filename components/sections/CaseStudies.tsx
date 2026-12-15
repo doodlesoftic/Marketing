@@ -143,7 +143,7 @@ export function CaseStudies() {
           {homeContent.caseStudies.cards.map((card, idx) => (
             <article
               key={idx}
-              className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--white)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(12,12,16,0.08)]"
+              className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--white)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(12,12,16,0.08)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--line)] bg-[var(--ink)]">
                 <Image
@@ -151,7 +151,7 @@ export function CaseStudies() {
                   alt={card.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 380px"
-                  className="scale-105 object-cover blur-[2px] brightness-50"
+                  className="scale-105 object-cover blur-[2px] brightness-50 transition-transform duration-300 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 flex items-center justify-center p-4">
                   <AnimatedAnalyticsLine
@@ -167,7 +167,7 @@ export function CaseStudies() {
                 <p className="text-[14px] font-medium text-[var(--muted)]">
                   {card.caption}
                 </p>
-                <p className="mt-2 text-[48px] font-extrabold leading-none tracking-[-0.02em] text-[var(--emerald-action)]">
+                <p className="mt-2 text-[56px] font-extrabold leading-none tracking-[-0.03em] text-[var(--emerald-action)] sm:text-[72px]">
                   {card.metric}
                 </p>
                 <h3 className="mt-3 text-[20px] font-bold leading-[1.4] text-[var(--ink)]">

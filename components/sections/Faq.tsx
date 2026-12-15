@@ -30,8 +30,8 @@ export function Faq() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.85fr_1.5fr]">
-          {/* Left: Gradient support card */}
-          <div className="flex flex-col items-center rounded-[24px] bg-gradient-to-br from-[var(--ink)] via-[#064E3B] to-[var(--emerald-action)] p-8 text-center text-[var(--white)] shadow-[0_24px_60px_rgba(12,12,16,0.14)]">
+          {/* Left: Gradient support card (sticky on desktop) */}
+          <div className="flex flex-col items-center rounded-[16px] bg-gradient-to-br from-[var(--ink)] via-[#064E3B] to-[var(--emerald-action)] p-8 text-center text-[var(--white)] shadow-[0_24px_60px_rgba(12,12,16,0.14)] lg:sticky lg:top-28">
             <span
               aria-hidden="true"
               className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--white)]/15 text-[var(--white)]"

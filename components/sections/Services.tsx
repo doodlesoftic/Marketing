@@ -47,10 +47,10 @@ export function Services() {
                   key={service.id}
                   type="button"
                   onClick={() => setActiveId(service.id)}
-                  className={`group flex w-full items-center justify-between gap-4 rounded-[16px] bg-[var(--white)] p-5 text-left transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,12,16,0.06)] ${
+                  className={`group flex w-full items-center justify-between gap-4 rounded-[16px] p-5 text-left transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,12,16,0.06)] ${
                     isActive
-                      ? "border-2 border-[var(--emerald)] shadow-[0_12px_28px_rgba(12,12,16,0.06)]"
-                      : "border border-[var(--line)]"
+                      ? "border border-[var(--emerald)] border-l-4 border-l-[var(--emerald-action)] bg-[var(--emerald-tint)]/50 shadow-[0_12px_28px_rgba(12,12,16,0.06)]"
+                      : "border border-[var(--line)] bg-[var(--white)]"
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-4">
@@ -86,7 +86,7 @@ export function Services() {
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 line-clamp-1 text-[15px] text-[var(--body)]">
+                      <p className="mt-1 text-[15px] leading-[1.55] text-[var(--body)]">
                         {service.description}
                       </p>
                     </div>

@@ -57,7 +57,11 @@ export function CtaForm() {
   return (
     <section id="audit" className="bg-[var(--white)] py-14 md:py-20">
       <Reveal className="container-page">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[var(--ink)] p-6 text-[var(--white)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-16">
+        <div className="relative grid grid-cols-1 items-start gap-10 overflow-hidden rounded-[24px] bg-[var(--ink)] p-6 text-[var(--white)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[var(--emerald)] opacity-15 blur-3xl"
+          />
           <div className="flex min-w-0 flex-col items-start">
             <h2 className="type-h2 text-[var(--white)]">
               {homeContent.ctaForm.headlineStart}{" "}

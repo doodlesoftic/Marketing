@@ -102,29 +102,29 @@ export function Hero() {
             {homeContent.hero.lead}
           </p>
 
-          {/* 3-metric bar */}
-          <div className="grid w-full max-w-[540px] grid-cols-3 gap-2 sm:gap-3">
-            <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
+          {/* 3-metric bar with vertical dividers */}
+          <div className="grid w-full max-w-[540px] grid-cols-3 divide-x divide-[#2A2A33] rounded-[16px] border border-[#2A2A33] bg-[#14141B]/90">
+            <div className="p-3.5 sm:p-4">
               <p className="text-[22px] font-extrabold leading-none text-[var(--emerald)] sm:text-[26px]">
                 0.0x
               </p>
-              <p className="mt-1.5 text-[12px] font-medium text-[#A1A1AA]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#A1A1AA]">
                 Avg. return
               </p>
             </div>
-            <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
+            <div className="p-3.5 sm:p-4">
               <p className="text-[22px] font-extrabold leading-none text-[var(--white)] sm:text-[26px]">
                 00+
               </p>
-              <p className="mt-1.5 text-[12px] font-medium text-[#A1A1AA]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#A1A1AA]">
                 Lorem teams
               </p>
             </div>
-            <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
+            <div className="p-3.5 sm:p-4">
               <p className="text-[22px] font-extrabold leading-none text-[var(--white)] sm:text-[26px]">
                 00%
               </p>
-              <p className="mt-1.5 text-[12px] font-medium text-[#A1A1AA]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#A1A1AA]">
                 Retention
               </p>
             </div>
@@ -230,7 +230,7 @@ export function Hero() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Morgan"
-                        className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
                       />
                       {errors.name && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.name}</p>
@@ -250,7 +250,7 @@ export function Hero() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
-                        className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
                       />
                       {errors.email && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.email}</p>
@@ -272,7 +272,7 @@ export function Hero() {
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         placeholder="https://company.com"
-                        className="h-11 w-full rounded-[10px] border border-[var(--line)] px-3 text-[15px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
                       />
                       {errors.website && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.website}</p>
@@ -290,7 +290,7 @@ export function Hero() {
                         id="hero-service"
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="h-11 w-full rounded-[10px] border border-[var(--line)] bg-[var(--white)] px-3 text-[15px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] bg-[var(--white)] px-3.5 text-[16px] text-[var(--ink)]"
                       >
                         {homeContent.ctaForm.services.map((item) => (
                           <option key={item} value={item}>
