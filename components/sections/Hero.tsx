@@ -54,7 +54,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#0F1112] py-14 text-[var(--white)] md:py-24">
+    <section className="relative overflow-hidden bg-[#0F1112] py-12 text-[var(--white)] md:py-24">
       {/* Subtle architectural dot grid (5% opacity) with radial mask */}
       <div
         aria-hidden="true"

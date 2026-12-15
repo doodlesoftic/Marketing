@@ -3,7 +3,7 @@ import { homeContent } from "@/content/home";
 
 export function Comparison() {
   return (
-    <section className="relative overflow-hidden bg-[#0F1112] py-16 text-[var(--white)] md:py-24">
+    <section className="relative overflow-hidden bg-[#0F1112] py-12 text-[var(--white)] md:py-24">
       {/* Left and bottom-right ambient emerald glows */}
       <div
         aria-hidden="true"

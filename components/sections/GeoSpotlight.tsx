@@ -54,7 +54,7 @@ export function GeoSpotlight() {
   return (
     <section
       id="geo"
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[var(--ink)] py-16 text-[var(--white)] md:py-24"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[var(--ink)] py-12 text-[var(--white)] md:py-24"
     >
       <Reveal className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left (desktop) / Bottom (mobile): Interactive GEO live dashboard */}

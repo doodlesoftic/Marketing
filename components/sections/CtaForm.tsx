@@ -65,7 +65,7 @@ export function CtaForm() {
   }
 
   return (
-    <section id="audit" className="bg-[var(--white)] py-16 md:py-24">
+    <section id="audit" className="bg-[var(--white)] py-12 md:py-24">
       <Reveal className="container-page">
         <div className="relative grid grid-cols-1 items-center gap-12 overflow-hidden rounded-[24px] bg-[#0F1112] p-6 text-[var(--white)] sm:p-7 md:rounded-[32px] lg:grid-cols-12 lg:gap-16 lg:p-16">
           {/* Top-left emerald glow */}

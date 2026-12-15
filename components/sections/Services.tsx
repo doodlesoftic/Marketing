@@ -42,7 +42,7 @@ export function Services() {
   }
 
   return (
-    <section id="services" className="bg-[var(--white)] py-16 md:py-24">
+    <section id="services" className="bg-[var(--white)] py-12 md:py-24">
       <Reveal className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-[660px]">

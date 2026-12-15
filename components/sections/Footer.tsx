@@ -47,7 +47,7 @@ export function Footer() {
   return (
     <footer className="bg-[#0F1112] text-[var(--white)]">
       {/* Block 1: Growth Playbooks + Newsletter strip */}
-      <div className="container-page pt-16 pb-16 md:pt-24">
+      <div className="container-page pt-12 pb-12 md:pt-24 md:pb-16">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--emerald)]">

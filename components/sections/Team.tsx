@@ -11,7 +11,7 @@ const TEAM_AVATARS = [
 
 export function Team() {
   return (
-    <section id="team" className="bg-[var(--white)] py-16 md:py-24">
+    <section id="team" className="bg-[var(--white)] py-12 md:py-24">
       <Reveal className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left (desktop) / Bottom (mobile): Text */}
         <div className="order-2 flex min-w-0 flex-col items-start lg:order-1 lg:col-span-5">

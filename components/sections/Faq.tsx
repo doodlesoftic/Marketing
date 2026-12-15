@@ -21,7 +21,7 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="relative bg-[var(--white)] py-16 md:py-24"
+      className="relative bg-[var(--white)] py-12 md:py-24"
     >
       {/* Subtle emerald gradient blobs */}
       <div
