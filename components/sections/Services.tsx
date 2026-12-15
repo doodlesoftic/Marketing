@@ -37,7 +37,7 @@ export function Services() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Left: Interactive service list */}
           <div className="flex flex-col gap-3.5">
             {homeContent.services.items.map((service) => {
