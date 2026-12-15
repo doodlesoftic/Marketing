@@ -1,4 +1,14 @@
+import Image from "next/image";
 import { homeContent } from "@/content/home";
+
+const TRUST_LOGOS = [
+  { src: "/images/trust-logo-1.png", alt: "Partner logo 1" },
+  { src: "/images/trust-logo-2.png", alt: "Partner logo 2" },
+  { src: "/images/trust-logo-3.png", alt: "Partner logo 3" },
+  { src: "/images/trust-logo-4.png", alt: "Partner logo 4" },
+  { src: "/images/trust-logo-5.png", alt: "Partner logo 5" },
+  { src: "/images/trust-logo-6.png", alt: "Partner logo 6" },
+];
 
 const COUNTRIES = [
   { flag: "🇺🇸", label: "Lorem US" },
@@ -16,46 +26,63 @@ const COUNTRIES = [
 ];
 
 export function TrustStrip() {
+  const loopLogos = [...TRUST_LOGOS, ...TRUST_LOGOS];
   const loopCountries = [...COUNTRIES, ...COUNTRIES, ...COUNTRIES, ...COUNTRIES];
 
   return (
     <section className="border-y border-[var(--line)] bg-[var(--white)]">
-      {/* Row 1: Trusted by lorem teams with dummy logo marks */}
-      <div className="container-page flex flex-col items-start justify-between gap-5 py-7 md:flex-row md:items-center">
-        <p className="shrink-0 text-[13px] font-bold uppercase tracking-[0.1em] text-[var(--muted)]">
-          {homeContent.trustStrip.label}
-        </p>
+      {/* Row 1: Trusted by lorem teams */}
+      <div className="py-7">
+        <div className="container-page flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <p className="shrink-0 text-[13px] font-bold uppercase tracking-[0.1em] text-[var(--muted)]">
+            {homeContent.trustStrip.label}
+          </p>
 
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          {homeContent.trustStrip.logos.map((logo, idx) => (
-            <div
-              key={logo}
-              className="inline-flex items-center gap-2.5 text-[var(--muted)] opacity-80 transition-opacity duration-200 hover:opacity-100"
-            >
-              <span
-                aria-hidden="true"
-                className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-[var(--line)] bg-[var(--mist)] text-[var(--ink)]"
+          {/* Desktop / tablet row */}
+          <div className="hidden flex-wrap items-center gap-x-8 gap-y-4 md:flex">
+            {TRUST_LOGOS.map((logo) => (
+              <div
+                key={logo.src}
+                className="opacity-65 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0"
               >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                >
-                  {idx % 3 === 0 ? (
-                    <rect x="2" y="2" width="12" height="12" rx="2" />
-                  ) : idx % 3 === 1 ? (
-                    <circle cx="8" cy="8" r="6" />
-                  ) : (
-                    <path d="M8 2L14 14H2L8 2Z" />
-                  )}
-                </svg>
-              </span>
-              <span className="text-[14px] font-extrabold tracking-[0.08em] text-[var(--ink)]">
-                {logo}
-              </span>
-            </div>
-          ))}
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={120}
+                  height={32}
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile slider */}
+        <div className="relative mt-4 w-full overflow-hidden md:hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[var(--white)] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[var(--white)] to-transparent"
+          />
+          <div className="animate-marquee-ltr items-center gap-8 px-4">
+            {loopLogos.map((logo, idx) => (
+              <div
+                key={`${logo.src}-${idx}`}
+                className="shrink-0 opacity-75 grayscale"
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={120}
+                  height={32}
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
