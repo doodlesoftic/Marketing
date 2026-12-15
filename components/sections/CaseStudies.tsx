@@ -5,69 +5,6 @@ import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { homeContent } from "@/content/home";
 
-const CHART_PATHS = [
-  "M24 136 L78 112 L132 118 L186 78 L240 56 L296 34",
-  "M24 140 L78 126 L132 98 L186 104 L240 62 L296 30",
-  "M24 132 L78 118 L132 90 L186 72 L240 52 L296 26",
-];
-
-function AnimatedAnalyticsLine({ path }: { path: string }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      requestAnimationFrame(() => setDrawn(true));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setDrawn(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <svg
-      ref={ref}
-      viewBox="0 0 320 160"
-      fill="none"
-      className="relative z-10 h-full w-full"
-      aria-hidden="true"
-    >
-      <line x1="24" y1="142" x2="296" y2="142" stroke="#FFFFFF" strokeOpacity="0.2" />
-      <path
-        d={path}
-        stroke="#10B981"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{
-          strokeDasharray: 400,
-          strokeDashoffset: drawn ? 0 : 400,
-          transition: "stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1)",
-        }}
-      />
-      <circle
-        cx="296"
-        cy={path.split(" ").pop()?.split(",")[0] ? 30 : 30}
-        r="6"
-        fill="#34D399"
-        className={drawn ? "opacity-100 transition-opacity duration-500 delay-700" : "opacity-0"}
-      />
-    </svg>
-  );
-}
-
 function StatCounter({
   value,
   prefix = "",
@@ -131,61 +68,91 @@ export function CaseStudies() {
     <section id="work" className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[660px] text-center">
-          <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">
+          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--emerald-action)]">
             {homeContent.caseStudies.eyebrow}
           </p>
-          <h2 className="type-h2 text-[var(--ink)]">
+          <h2 className="text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
             {homeContent.caseStudies.headline}
           </h2>
+          <p className="mx-auto mt-3 max-w-[560px] text-[17px] leading-[1.6] text-[#4B5563]">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {homeContent.caseStudies.cards.map((card, idx) => (
-            <article
-              key={idx}
-              className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--white)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(12,12,16,0.08)]"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--line)] bg-[var(--ink)]">
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 380px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[#047857]/25"
-                />
-                <div className="absolute inset-0 flex items-center justify-center p-4">
-                  <AnimatedAnalyticsLine
-                    path={CHART_PATHS[idx % CHART_PATHS.length]}
+        {/* Mobile snap carousel with peek; Tablet 2 cols; Desktop 3 cols */}
+        <div className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
+          {homeContent.caseStudies.cards.map((card, idx) => {
+            const [servicePart, industryPart] = card.caption.split(" · ");
+            return (
+              <article
+                key={idx}
+                className="group flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-[var(--white)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(15,17,18,0.08)] md:w-auto"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E5E7EB] bg-[var(--ink)]">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    sizes="(max-width: 768px) 84vw, (max-width: 1024px) 50vw, 380px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[rgba(27,107,74,0.35)] mix-blend-multiply"
+                  />
+                  <span className="absolute top-3 left-3 z-10 rounded-full bg-[#0F1112]/85 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--white)]">
+                    CASE 0{idx + 1}
+                  </span>
                 </div>
-                <span className="absolute top-3 left-3 z-20 rounded-full bg-[#0C0C10]/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--emerald)]">
-                  CASE 0{idx + 1}
-                </span>
-              </div>
 
-              <div className="flex flex-1 flex-col p-7">
-                <p className="text-[14px] font-medium text-[var(--muted)]">
-                  {card.caption}
-                </p>
-                <p className="mt-2 text-[56px] font-extrabold leading-none tracking-[-0.03em] text-[var(--emerald-action)] sm:text-[72px]">
-                  {card.metric}
-                </p>
-                <h3 className="mt-3 text-[20px] font-bold leading-[1.4] text-[var(--ink)]">
-                  {card.title}
-                </h3>
-              </div>
-            </article>
+                <div className="flex flex-1 flex-col px-7 py-6">
+                  <p className="text-[13px] font-medium text-[#4B5563]">
+                    <span className="font-semibold text-[var(--emerald-action)]">
+                      {servicePart}
+                    </span>
+                    {industryPart ? ` · ${industryPart}` : ""}
+                  </p>
+                  <p className="mt-2 text-[56px] font-bold leading-none tracking-[-0.02em] text-[#1B6B4A]">
+                    {card.metric}
+                  </p>
+                  <h3 className="mt-3 line-clamp-2 text-[16px] font-semibold leading-[1.45] text-[#111111]">
+                    {card.title}
+                  </h3>
+                  <a
+                    href="#audit"
+                    className="mt-auto inline-flex items-center pt-5 text-[14px] font-bold text-[var(--emerald-action)]"
+                  >
+                    <span>Read case study</span>
+                    <span
+                      aria-hidden="true"
+                      className="ml-1.5 inline-block transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Mobile carousel dots */}
+        <div className="mt-3 flex items-center justify-center gap-2 md:hidden" aria-hidden="true">
+          {homeContent.caseStudies.cards.map((_, idx) => (
+            <span
+              key={idx}
+              className={`h-2 rounded-full ${
+                idx === 0 ? "w-5 bg-[var(--emerald-action)]" : "w-2 bg-[#E5E7EB]"
+              }`}
+            />
           ))}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 divide-y divide-[var(--line)] rounded-[20px] border border-[var(--line)] bg-[var(--white)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        {/* Stats strip */}
+        <div className="mt-8 grid grid-cols-1 divide-y divide-[#E5E7EB] rounded-[20px] border border-[#E5E7EB] bg-[var(--white)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {homeContent.caseStudies.stats.map((stat) => (
             <div key={stat.label} className="px-6 py-6 text-center">
-              <p className="text-[32px] font-extrabold leading-tight text-[var(--ink)]">
+              <p className="text-[32px] font-bold leading-tight text-[var(--ink)]">
                 <StatCounter
                   value={stat.value}
                   prefix={"prefix" in stat ? stat.prefix : ""}
@@ -193,11 +160,17 @@ export function CaseStudies() {
                   decimals={"decimals" in stat ? stat.decimals : 0}
                 />
               </p>
-              <p className="mt-1 text-[14px] font-medium text-[var(--muted)]">
+              <p className="mt-1 text-[14px] font-medium text-[#4B5563]">
                 {stat.label}
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <a href="#audit" className="btn-secondary">
+            View all case studies
+          </a>
         </div>
       </Reveal>
     </section>
