@@ -3,7 +3,7 @@ import { homeContent } from "@/content/home";
 
 export function Comparison() {
   return (
-    <section className="relative overflow-hidden bg-[var(--ink)] py-14 text-[var(--white)] md:py-20">
+    <section className="relative overflow-hidden bg-[var(--ink)] py-16 text-[var(--white)] md:py-24">
       {/* Subtle emerald corner accents */}
       <div
         aria-hidden="true"

@@ -21,7 +21,7 @@ export function Services() {
     homeContent.services.items[0];
 
   return (
-    <section id="services" className="bg-[var(--white)] py-14 md:py-20">
+    <section id="services" className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-[660px]">
@@ -116,6 +116,10 @@ export function Services() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
                 className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#047857]/20"
               />
               <div className="absolute top-4 left-4 rounded-[12px] bg-[var(--emerald)] px-3.5 py-2 text-[var(--ink)]">
                 <p className="text-[22px] font-extrabold leading-none">0.0x</p>

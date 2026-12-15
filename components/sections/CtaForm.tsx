@@ -8,8 +8,6 @@ import { homeContent } from "@/content/home";
 export function CtaForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [website, setWebsite] = useState("");
-  const [service, setService] = useState<string>(homeContent.ctaForm.services[0]);
   const [company, setCompany] = useState(""); // honeypot
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -23,7 +21,6 @@ export function CtaForm() {
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nextErrors.email = "Please enter a valid work email.";
     }
-    if (!website.trim()) nextErrors.website = "Please enter your website URL.";
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -38,7 +35,13 @@ export function CtaForm() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, website, service, company }),
+        body: JSON.stringify({
+          name,
+          email,
+          website: "Quick callback request",
+          service: "Quick audit",
+          company,
+        }),
       });
 
       if (!res.ok) {
@@ -56,7 +59,7 @@ export function CtaForm() {
   }
 
   return (
-    <section id="audit" className="bg-[var(--white)] py-14 md:py-20">
+    <section id="audit" className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="relative grid grid-cols-1 items-stretch gap-10 overflow-hidden rounded-[24px] bg-[var(--ink)] p-6 text-[var(--white)] sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-16">
           <div
@@ -178,61 +181,6 @@ export function CtaForm() {
                   {errors.email && (
                     <p className="mt-1 text-[13px] text-[#B91C1C]">{errors.email}</p>
                   )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="lead-website"
-                    className="mb-1.5 block text-[14px] font-semibold text-[var(--ink)]"
-                  >
-                    Website
-                  </label>
-                  <input
-                    id="lead-website"
-                    type="url"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    placeholder="https://company.com"
-                    className="h-12 w-full rounded-[10px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
-                  />
-                  {errors.website && (
-                    <p className="mt-1 text-[13px] text-[#B91C1C]">{errors.website}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="lead-service"
-                    className="mb-1.5 block text-[14px] font-semibold text-[var(--ink)]"
-                  >
-                    Service
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="lead-service"
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="h-12 w-full appearance-none rounded-[12px] border border-[var(--line)] bg-[var(--white)] pr-10 pl-3.5 text-[16px] text-[var(--ink)]"
-                    >
-                      {homeContent.ctaForm.services.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[var(--ink-500)]"
-                      aria-hidden="true"
-                    >
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </div>
                 </div>
 
                 {status === "error" && serverError && (

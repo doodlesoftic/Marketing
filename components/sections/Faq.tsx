@@ -5,7 +5,7 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden bg-[var(--white)] py-14 md:py-20"
+      className="relative overflow-hidden bg-[var(--white)] py-16 md:py-24"
     >
       {/* Subtle emerald gradient blobs in background */}
       <div

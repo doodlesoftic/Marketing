@@ -6,13 +6,6 @@ import { homeContent } from "@/content/home";
 
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -29,13 +22,7 @@ export function Header() {
   }, [drawerOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 h-20 w-full transition-[background-color,border-color,backdrop-filter] duration-200 ${
-        scrolled
-          ? "border-b border-[#2A2A33] bg-[var(--ink-900)]/90 backdrop-blur-md"
-          : "border-b border-[#2A2A33]/60 bg-[var(--ink-900)]"
-      }`}
-    >
+    <header className="sticky top-0 z-50 h-20 w-full border-b border-[#2A2A33] bg-[var(--ink-900)]/90 backdrop-blur-md">
       <div className="container-page flex h-full items-center justify-between gap-6">
         <Link
           href="#"

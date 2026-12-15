@@ -128,7 +128,7 @@ function StatCounter({
 
 export function CaseStudies() {
   return (
-    <section id="work" className="bg-[var(--white)] py-14 md:py-20">
+    <section id="work" className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[660px] text-center">
           <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">

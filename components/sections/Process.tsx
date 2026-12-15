@@ -26,7 +26,7 @@ const STEP_BULLETS: Record<string, string[]> = {
 
 export function Process() {
   return (
-    <section className="bg-[var(--white)] py-14 md:py-20">
+    <section className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="max-w-[660px]">
           <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">

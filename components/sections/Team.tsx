@@ -4,7 +4,7 @@ import { homeContent } from "@/content/home";
 
 export function Team() {
   return (
-    <section id="team" className="bg-[var(--white)] py-14 md:py-20">
+    <section id="team" className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
         <div className="flex min-w-0 flex-col items-start">
           <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">

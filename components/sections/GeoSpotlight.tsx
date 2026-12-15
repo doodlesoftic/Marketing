@@ -43,7 +43,7 @@ export function GeoSpotlight() {
     AI_ENGINES.find((e) => e.id === activeEngineId) ?? AI_ENGINES[0];
 
   return (
-    <section id="geo" className="bg-[var(--ink)] py-14 text-[var(--white)] md:py-20">
+    <section id="geo" className="bg-[var(--ink)] py-16 text-[var(--white)] md:py-24">
       <Reveal className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left: Interactive, animated GEO live dashboard */}
         <div className="flex min-h-[420px] min-w-0 flex-col justify-between rounded-[20px] border border-[#2A2A33] bg-[#14141B] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-6">

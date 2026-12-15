@@ -109,7 +109,7 @@ function TestimonialCard({
             sizes="(max-width: 640px) 296px, 360px"
             className="object-cover object-top"
           />
-          <div className="absolute inset-0 bg-[#0C0C10]/35" />
+          <div className="absolute inset-0 bg-[#047857]/25" />
           <span className="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--emerald)] text-[var(--ink)] shadow-[0_0_24px_rgba(16,185,129,0.45)]">
             <svg
               width="20"
@@ -230,7 +230,7 @@ export function Testimonials() {
   }
 
   return (
-    <section className="bg-[var(--white)] py-14 md:py-20">
+    <section className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[680px] text-center">
           <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">
