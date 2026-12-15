@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 
 const FILTER_CAPSULES = [
@@ -26,6 +27,7 @@ type TestimonialItem =
       type: "video";
       tag: string;
       duration: string;
+      thumbnail: string;
       quote: string;
       name: string;
       company: string;
@@ -45,6 +47,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     type: "video",
     tag: "GEO",
     duration: "01:42",
+    thumbnail: "/images/team-photo.jpg",
     quote: "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
     name: "Amet Consectetur",
     company: "Adipiscing Co",
@@ -62,6 +65,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     type: "video",
     tag: "PPC",
     duration: "02:15",
+    thumbnail: "/images/ind-healthcare.jpg",
     quote: "Duis aute irure dolor in reprehenderit in voluptate velit.",
     name: "Labore Dolore",
     company: "Magna Group",
@@ -96,8 +100,16 @@ function TestimonialCard({
   if (item.type === "video") {
     return (
       <article className="flex w-[340px] shrink-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[#2A2A33] bg-[var(--ink)] text-[var(--white)] sm:w-[380px]">
-        <div className="relative flex aspect-[16/9] w-full items-center justify-center bg-[#14141B]">
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--emerald)] text-[var(--ink)] shadow-[0_0_24px_rgba(16,185,129,0.4)]">
+        <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-[#14141B]">
+          <Image
+            src={item.thumbnail}
+            alt={`${item.name} video testimonial`}
+            fill
+            sizes="(max-width: 640px) 340px, 380px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[#0C0C10]/35" />
+          <span className="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--emerald)] text-[var(--ink)] shadow-[0_0_24px_rgba(16,185,129,0.45)]">
             <svg
               width="20"
               height="20"
