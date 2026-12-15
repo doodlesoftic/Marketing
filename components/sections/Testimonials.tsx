@@ -261,7 +261,7 @@ export function Testimonials() {
   }
 
   return (
-    <section className="bg-[var(--white)] py-10 md:py-14">
+    <section className="bg-[var(--white)] pt-6 pb-10 md:pt-8 md:pb-14">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[680px] text-center">
           <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--emerald-action)]">

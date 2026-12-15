@@ -79,7 +79,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
 
 export function IndustriesSection() {
   return (
-    <section id="industries" className="bg-[var(--white)] py-10 md:py-14">
+    <section id="industries" className="bg-[var(--white)] pt-10 pb-6 md:pt-14 md:pb-8">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[660px] text-center">
           <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--emerald-action)]">
