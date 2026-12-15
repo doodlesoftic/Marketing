@@ -95,7 +95,7 @@ export const homeContent = {
     ],
   },
   geoSpotlight: {
-    eyebrow: "Generative Engine Optimisation",
+    eyebrow: "Generative Engine Optimization",
     headlineStart: "Lorem ipsum dolor when buyers",
     headlineHighlight: "ask AI",
     description:
