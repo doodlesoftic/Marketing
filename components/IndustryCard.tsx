@@ -43,13 +43,13 @@ export function IndustryCard({
         </p>
 
         <ul
-          className="mt-auto flex flex-wrap gap-1.5 pt-5"
+          className="mt-4 flex flex-wrap gap-1.5"
           aria-label="Sub-categories"
         >
           {tags.map((tag) => (
             <li
               key={tag}
-              className="inline-flex items-center whitespace-nowrap rounded-full border border-[var(--emerald)]/25 bg-[var(--emerald-tint)] px-2.5 py-1 text-[12.5px] font-semibold leading-none text-[var(--emerald-action)]"
+              className="inline-flex items-center whitespace-nowrap rounded-full border border-[var(--emerald)]/25 bg-[var(--emerald-tint)] px-2 py-1 text-[12px] font-semibold leading-none text-[var(--emerald-action)]"
             >
               {tag}
             </li>
