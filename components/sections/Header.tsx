@@ -22,8 +22,8 @@ export function Header() {
   }, [drawerOpen]);
 
   return (
-    <header className="sticky top-0 z-50 h-20 w-full border-b border-[#2A2A33] bg-[var(--ink-900)]/90 backdrop-blur-md">
-      <div className="container-page flex h-full items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 h-20 w-full border-b border-white/[0.08] bg-[#0F1112]/95 backdrop-blur-md">
+      <div className="container-page flex h-full items-center justify-between gap-4">
         <Link
           href="#"
           className="inline-flex shrink-0 items-center gap-3 rounded-[10px]"
@@ -46,20 +46,22 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="relative py-1.5 text-[16px] font-semibold text-white/80 transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[var(--emerald)] after:transition-[width] after:duration-200 hover:text-[var(--white)] hover:after:w-full"
+              className="relative py-1.5 text-[15px] font-medium text-[#C9CFCB] transition-colors duration-200 hover:text-[var(--white)]"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden min-[1000px]:flex shrink-0 items-center">
-          <a href={homeContent.header.cta.href} className="btn-primary">
+        <div className="flex shrink-0 items-center gap-3">
+          <a
+            href={homeContent.header.cta.href}
+            className="inline-flex h-10 items-center justify-center rounded-[10px] border border-[var(--emerald)] px-4 text-[14px] font-semibold text-[var(--emerald)] transition-colors duration-200 hover:bg-[var(--emerald)] hover:text-[#0F1112] sm:h-11 sm:px-5"
+          >
             {homeContent.header.cta.label}
           </a>
-        </div>
 
-        <button
+          <button
           type="button"
           onClick={() => setDrawerOpen((prev) => !prev)}
           aria-expanded={drawerOpen}

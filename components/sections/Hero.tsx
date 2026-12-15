@@ -54,30 +54,28 @@ export function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ink)] pt-10 pb-16 text-[var(--white)] md:pt-12 md:pb-24">
-      {/* Subtle architectural grid & emerald ambient glow */}
+    <section className="relative overflow-hidden bg-[#0F1112] py-14 text-[var(--white)] md:py-24">
+      {/* Subtle architectural dot grid (5% opacity) with radial mask */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
-          backgroundImage:
-            "radial-gradient(#FFFFFF 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(#FFFFFF 1px, transparent 1px)",
           backgroundSize: "24px 24px",
+          maskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 80%)",
         }}
       />
+      {/* Soft green glow behind form card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-[var(--emerald)] opacity-15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[var(--emerald-action)] opacity-15 blur-3xl"
+        className="pointer-events-none absolute top-1/2 right-12 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[var(--emerald)] opacity-15 blur-3xl"
       />
 
       <div className="container-page relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
         {/* Left: Dark-theme value proposition */}
-        <div className="flex min-w-0 flex-col items-start gap-6">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#2A2A33] bg-[#14141B] px-4 py-1.5 text-[13px] font-semibold text-[var(--emerald-on-ink)]">
+        <div className="flex min-w-0 flex-col items-start">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[rgba(34,197,94,0.35)] bg-[#14141B] px-4 py-1.5 text-[13px] font-semibold text-[var(--emerald-on-ink)]">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--emerald)] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--emerald)]" />
@@ -85,54 +83,54 @@ export function Hero() {
             <span>{homeContent.hero.pill}</span>
           </div>
 
-          <h1 className="type-h1 text-[var(--white)]">
+          <h1 className="max-w-[620px] text-[clamp(40px,5vw,64px)] font-bold leading-[1.08] tracking-[-0.02em] text-[var(--white)]">
             {homeContent.hero.headlineStart}{" "}
             <span className="text-[var(--emerald)]">
               {homeContent.hero.headlineHighlight}
             </span>
           </h1>
 
-          <p className="type-lead max-w-[540px] text-[#D1D1D9]">
+          <p className="mt-5 max-w-[520px] text-[18px] leading-[1.6] text-[#A7B0AB]">
             {homeContent.hero.lead}
           </p>
 
-          {/* 3-metric bar with vertical dividers */}
-          <div className="grid w-full max-w-[540px] grid-cols-3 divide-x divide-[#2A2A33] rounded-[16px] border border-[#2A2A33] bg-[#14141B]/90">
-            <div className="p-3.5 sm:p-4">
-              <p className="text-[22px] font-extrabold leading-none text-[var(--emerald)] sm:text-[26px]">
+          {/* 3-metric bar with 1px dividers */}
+          <div className="mt-7 grid w-full max-w-[540px] grid-cols-3 divide-x divide-white/10 rounded-[16px] border border-white/10 bg-[#14141B]/90">
+            <div className="px-4 py-4 sm:px-6 sm:py-5">
+              <p className="text-[26px] font-bold leading-none text-[var(--white)] sm:text-[32px]">
                 0.0x
               </p>
-              <p className="mt-1.5 text-[13px] font-medium text-[#A1A1AA]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#8E9993]">
                 Avg. return
               </p>
             </div>
-            <div className="p-3.5 sm:p-4">
-              <p className="text-[22px] font-extrabold leading-none text-[var(--white)] sm:text-[26px]">
+            <div className="px-4 py-4 sm:px-6 sm:py-5">
+              <p className="text-[26px] font-bold leading-none text-[var(--white)] sm:text-[32px]">
                 00+
               </p>
-              <p className="mt-1.5 text-[13px] font-medium text-[#A1A1AA]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#8E9993]">
                 Lorem teams
               </p>
             </div>
-            <div className="p-3.5 sm:p-4">
-              <p className="text-[22px] font-extrabold leading-none text-[var(--white)] sm:text-[26px]">
+            <div className="px-4 py-4 sm:px-6 sm:py-5">
+              <p className="text-[26px] font-bold leading-none text-[var(--white)] sm:text-[32px]">
                 00%
               </p>
-              <p className="mt-1.5 text-[13px] font-medium text-[#A1A1AA]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#8E9993]">
                 Retention
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 pt-1">
+          <div className="mt-7 flex flex-wrap items-center gap-6">
             <a
               href={homeContent.hero.secondaryCta.href}
-              className="inline-flex min-h-[44px] items-center rounded-[12px] border border-[#2A2A33] bg-[#14141B] px-5 text-[15px] font-bold text-[var(--white)] transition-colors duration-200 hover:border-[var(--emerald)] hover:text-[var(--emerald)]"
+              className="inline-flex h-12 items-center rounded-[12px] border border-white/[0.18] px-5 text-[15px] font-semibold text-[var(--white)] transition-colors duration-200 hover:border-[var(--emerald)] hover:text-[var(--emerald)]"
             >
               {homeContent.hero.secondaryCta.label} →
             </a>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <div
                 className="flex items-center gap-0.5 text-[var(--emerald)]"
                 aria-label="5 out of 5 stars"
@@ -140,8 +138,8 @@ export function Hero() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg
                     key={i}
-                    width="14"
-                    height="14"
+                    width="16"
+                    height="16"
                     viewBox="0 0 20 20"
                     fill="currentColor"
                     aria-hidden="true"
@@ -150,7 +148,7 @@ export function Hero() {
                   </svg>
                 ))}
               </div>
-              <span className="text-[13px] font-semibold text-[#D1D1D9]">
+              <span className="text-[14px] font-medium text-[#C9CFCB]">
                 00+ verified reviews
               </span>
             </div>
@@ -159,9 +157,9 @@ export function Hero() {
 
         {/* Right: Elevated white audit form card */}
         <div className="relative min-w-0">
-          <div className="overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--white)] text-[var(--ink)] shadow-[0_28px_70px_rgba(0,0,0,0.45)]">
+          <div className="overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--white)] text-[var(--ink)] shadow-[0_28px_70px_rgba(0,0,0,0.45)]">
             <div className="h-1.5 w-full bg-[var(--emerald)]" />
-            <div className="p-6 sm:p-8">
+            <div className="p-8">
               <div className="flex items-center justify-between gap-4">
                 <span className="rounded-full bg-[var(--emerald-tint)] px-3.5 py-1 text-[13px] font-bold text-[var(--emerald-action)]">
                   Free Audit
@@ -217,7 +215,7 @@ export function Hero() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Morgan"
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#6B7280]"
+                        className="h-[52px] w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#8A8F8C] focus:border-[var(--emerald)] focus:shadow-[0_0_0_3px_rgba(34,197,94,0.25)] focus:outline-none"
                       />
                       {errors.name && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.name}</p>
@@ -237,7 +235,7 @@ export function Hero() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#6B7280]"
+                        className="h-[52px] w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#8A8F8C] focus:border-[var(--emerald)] focus:shadow-[0_0_0_3px_rgba(34,197,94,0.25)] focus:outline-none"
                       />
                       {errors.email && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.email}</p>
@@ -259,7 +257,7 @@ export function Hero() {
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         placeholder="https://company.com"
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#6B7280]"
+                        className="h-[52px] w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#8A8F8C] focus:border-[var(--emerald)] focus:shadow-[0_0_0_3px_rgba(34,197,94,0.25)] focus:outline-none"
                       />
                       {errors.website && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.website}</p>
@@ -311,13 +309,17 @@ export function Hero() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="btn-primary mt-1 w-full disabled:opacity-60"
+                    className="mt-1 inline-flex h-[52px] w-full items-center justify-center rounded-[10px] bg-gradient-to-r from-[#1B6B4A] to-[#22A366] px-6 text-[16px] font-bold text-[var(--white)] shadow-[0_4px_14px_rgba(27,107,74,0.28)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(27,107,74,0.36)] disabled:opacity-60"
                   >
-                    {status === "loading" ? "Sending..." : homeContent.hero.primaryCta.label}
+                    {status === "loading" ? "Sending..." : `${homeContent.hero.primaryCta.label} →`}
                   </button>
 
-                  <p className="text-center text-[13px] text-[var(--muted)]">
-                    {homeContent.ctaForm.note}
+                  <p className="flex items-center justify-center gap-1.5 text-[13px] text-[var(--muted)]">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0110 0v4" />
+                    </svg>
+                    <span>{homeContent.ctaForm.note}</span>
                   </p>
                 </form>
               )}

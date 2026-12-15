@@ -34,12 +34,12 @@ export function TrustStrip() {
       {/* Row 1: Trusted by lorem teams */}
       <div className="py-7">
         <div className="container-page flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
-          <p className="shrink-0 text-[13px] font-bold uppercase tracking-[0.1em] text-[var(--muted)]">
+          <p className="shrink-0 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
             {homeContent.trustStrip.label}
           </p>
 
           {/* Desktop / tablet row */}
-          <div className="hidden flex-wrap items-center gap-x-10 gap-y-4 md:flex">
+          <div className="hidden flex-wrap items-center justify-between gap-x-8 gap-y-4 md:flex md:flex-1 md:justify-end">
             {TRUST_LOGOS.map((logo) => (
               <div
                 key={logo.src}
@@ -49,8 +49,8 @@ export function TrustStrip() {
                   src={logo.src}
                   alt={logo.alt}
                   width={120}
-                  height={28}
-                  className="h-7 w-auto object-contain"
+                  height={24}
+                  className="h-6 w-auto object-contain"
                 />
               </div>
             ))}
