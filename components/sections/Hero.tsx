@@ -3,12 +3,6 @@
 import { useState } from "react";
 import { homeContent } from "@/content/home";
 
-const AVATAR_TONES = [
-  "bg-[#1E1E26] text-[#FFFFFF]",
-  "bg-[#10B981] text-[#0C0C10]",
-  "bg-[#ECFDF5] text-[#047857]",
-];
-
 export function Hero() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -60,7 +54,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ink)] pt-10 pb-12 text-[var(--white)] md:pt-12 md:pb-16">
+    <section className="relative overflow-hidden bg-[var(--ink)] pt-10 pb-16 text-[var(--white)] md:pt-12 md:pb-24">
       {/* Subtle architectural grid & emerald ambient glow */}
       <div
         aria-hidden="true"
@@ -223,7 +217,7 @@ export function Hero() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Morgan"
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#6B7280]"
                       />
                       {errors.name && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.name}</p>
@@ -243,7 +237,7 @@ export function Hero() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#6B7280]"
                       />
                       {errors.email && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.email}</p>
@@ -265,7 +259,7 @@ export function Hero() {
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         placeholder="https://company.com"
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)]"
+                        className="h-12 w-full rounded-[12px] border border-[var(--line)] px-3.5 text-[16px] text-[var(--ink)] placeholder:text-[#6B7280]"
                       />
                       {errors.website && (
                         <p className="mt-1 text-[12px] text-[#B91C1C]">{errors.website}</p>
@@ -279,18 +273,32 @@ export function Hero() {
                       >
                         Primary goal
                       </label>
-                      <select
-                        id="hero-service"
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className="h-12 w-full rounded-[12px] border border-[var(--line)] bg-[var(--white)] px-3.5 text-[16px] text-[var(--ink)]"
-                      >
-                        {homeContent.ctaForm.services.map((item) => (
-                          <option key={item} value={item}>
-                            {item}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="relative">
+                        <select
+                          id="hero-service"
+                          value={service}
+                          onChange={(e) => setService(e.target.value)}
+                          className="h-12 w-full appearance-none rounded-[12px] border border-[var(--line)] bg-[var(--white)] pr-10 pl-3.5 text-[16px] text-[var(--ink)]"
+                        >
+                          {homeContent.ctaForm.services.map((item) => (
+                            <option key={item} value={item}>
+                              {item}
+                            </option>
+                          ))}
+                        </select>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[var(--ink-500)]"
+                          aria-hidden="true"
+                        >
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </div>
                     </div>
                   </div>
 

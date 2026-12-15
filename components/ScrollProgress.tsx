@@ -19,8 +19,12 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 z-[60] h-[3px] bg-[var(--emerald)] transition-[width] duration-75"
-      style={{ width: `${progress}%` }}
-    />
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[3px] bg-white/[0.06]"
+    >
+      <div
+        className="h-full bg-[var(--emerald)] transition-[width] duration-75"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
   );
 }

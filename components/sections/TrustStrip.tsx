@@ -30,7 +30,7 @@ export function TrustStrip() {
   const loopCountries = [...COUNTRIES, ...COUNTRIES, ...COUNTRIES, ...COUNTRIES];
 
   return (
-    <section className="border-y border-[var(--line)] bg-[var(--white)]">
+    <section className="relative z-20 -mt-6 rounded-t-[32px] border-b border-[var(--line)] bg-[var(--white)]">
       {/* Row 1: Trusted by lorem teams */}
       <div className="py-7">
         <div className="container-page flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
@@ -43,14 +43,14 @@ export function TrustStrip() {
             {TRUST_LOGOS.map((logo) => (
               <div
                 key={logo.src}
-                className="opacity-70 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0"
+                className="opacity-60 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0"
               >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
-                  width={160}
-                  height={44}
-                  className="h-10 w-auto object-contain lg:h-11"
+                  width={120}
+                  height={28}
+                  className="h-7 w-auto object-contain"
                 />
               </div>
             ))}
@@ -113,7 +113,7 @@ export function TrustStrip() {
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--mist)] text-[13px] leading-none"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--mist)] text-[18px] leading-none"
                 >
                   {country.flag}
                 </span>

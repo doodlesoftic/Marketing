@@ -39,15 +39,18 @@ export function Process() {
 
         <ol className="mt-12 grid grid-cols-1 overflow-hidden rounded-[24px] border border-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
           {homeContent.process.steps.map((item, idx) => {
-            const isEmerald = idx === 1;
-            const isDark = idx === 2;
+            const isTint = idx === 1;
+            const isGreen = idx === 2;
+            const isDark = idx === 3;
             const bullets = STEP_BULLETS[item.step] ?? [];
 
             return (
               <li
                 key={item.step}
                 className={`relative flex flex-col justify-between p-7 md:p-8 ${
-                  isEmerald
+                  isTint
+                    ? "bg-[var(--emerald-tint)] text-[var(--ink)]"
+                    : isGreen
                     ? "bg-[var(--emerald-action)] text-[var(--white)]"
                     : isDark
                     ? "bg-[var(--ink)] text-[var(--white)]"
@@ -56,13 +59,13 @@ export function Process() {
                   idx > 0
                     ? "border-t border-[var(--line)] lg:border-t-0 lg:border-l"
                     : ""
-                } ${isDark || isEmerald ? "border-[#2A2A33]/30" : ""}`}
+                } ${isDark || isGreen ? "border-[#2A2A33]/30" : ""}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`inline-flex rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.08em] ${
-                        isEmerald
+                      className={`inline-flex rounded-full px-3 py-1 text-[13px] font-bold tracking-[0.06em] ${
+                        isGreen
                           ? "bg-[var(--white)]/15 text-[var(--white)]"
                           : isDark
                           ? "bg-[var(--emerald)]/15 text-[var(--emerald)]"
@@ -71,21 +74,21 @@ export function Process() {
                     >
                       {item.step}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={`h-2.5 w-2.5 rounded-full ${
-                        isEmerald
-                          ? "bg-[var(--white)]"
-                          : isDark
-                          ? "bg-[var(--emerald)]"
-                          : "bg-[var(--emerald-action)]"
-                      }`}
-                    />
+                    {idx < 3 && (
+                      <span
+                        aria-hidden="true"
+                        className={`hidden lg:inline-flex text-[16px] font-bold ${
+                          isGreen || isDark ? "text-[var(--emerald)]" : "text-[var(--emerald-action)]"
+                        }`}
+                      >
+                        →
+                      </span>
+                    )}
                   </div>
 
                   <h3
                     className={`type-h3 mt-5 ${
-                      isEmerald || isDark
+                      isGreen || isDark
                         ? "text-[var(--white)]"
                         : "text-[var(--ink)]"
                     }`}
@@ -95,10 +98,10 @@ export function Process() {
 
                   <p
                     className={`mt-2 text-[15px] leading-[1.6] ${
-                      isEmerald
+                      isGreen
                         ? "text-[#ECFDF5]"
                         : isDark
-                        ? "text-[#D1D1D9]"
+                        ? "text-white/75"
                         : "text-[var(--body)]"
                     }`}
                   >
@@ -110,18 +113,18 @@ export function Process() {
                   {bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className={`flex items-center gap-2.5 text-[14px] font-medium ${
-                        isEmerald
+                      className={`flex items-center gap-2.5 text-[15px] font-medium ${
+                        isGreen
                           ? "text-[var(--white)]"
                           : isDark
-                          ? "text-[#D1D1D9]"
+                          ? "text-white/80"
                           : "text-[var(--body)]"
                       }`}
                     >
                       <span
                         aria-hidden="true"
                         className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                          isEmerald
+                          isGreen
                             ? "bg-[var(--white)]"
                             : isDark
                             ? "bg-[var(--emerald)]"

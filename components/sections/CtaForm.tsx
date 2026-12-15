@@ -105,7 +105,7 @@ export function CtaForm() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 520px"
                 loading="lazy"
-                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                className="object-cover object-center hue-rotate-[35deg] saturate-[1.1] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
               <div
                 aria-hidden="true"

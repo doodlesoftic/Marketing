@@ -46,7 +46,7 @@ export function GeoSpotlight() {
     <section id="geo" className="bg-[var(--ink)] py-14 text-[var(--white)] md:py-20">
       <Reveal className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left: Interactive, animated GEO live dashboard */}
-        <div className="min-w-0 rounded-[24px] border border-[#2A2A33] bg-[#14141B] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-6">
+        <div className="flex min-h-[420px] min-w-0 flex-col justify-between rounded-[20px] border border-[#2A2A33] bg-[#14141B] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.4)] sm:p-6">
           {/* Top bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A2A33] pb-4">
             <div className="flex items-center gap-2.5">
@@ -158,7 +158,7 @@ export function GeoSpotlight() {
 
           <div className="mt-8 w-full divide-y divide-[#2A2A33] border-y border-[#2A2A33]">
             {homeContent.geoSpotlight.rows.map((row) => (
-              <div key={row.number} className="flex items-start gap-4 py-4">
+              <div key={row.number} className="grid grid-cols-[32px_1fr] items-baseline gap-3 py-4">
                 <span className="text-[14px] font-bold text-[var(--emerald)]">
                   {row.number}
                 </span>

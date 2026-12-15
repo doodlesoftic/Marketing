@@ -34,15 +34,28 @@ export function Team() {
             </div>
           </div>
 
-          <a
-            href={homeContent.team.cta.href}
-            className="btn-secondary mt-8"
-          >
-            {homeContent.team.cta.label}
-          </a>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a href={homeContent.team.cta.href} className="btn-secondary">
+              {homeContent.team.cta.label}
+            </a>
+            <div className="flex -space-x-2.5" aria-hidden="true">
+              {["01", "02", "03", "04"].map((n, i) => (
+                <span
+                  key={n}
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--white)] text-[12px] font-bold ${
+                    i % 2 === 0
+                      ? "bg-[var(--emerald-tint)] text-[var(--emerald-action)]"
+                      : "bg-[var(--ink)] text-[var(--white)]"
+                  }`}
+                >
+                  {n}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-[var(--line)] shadow-[0_24px_60px_rgba(12,12,16,0.08)]">
+        <div className="relative min-w-0 overflow-hidden rounded-[20px] border border-[var(--line)] shadow-[0_24px_60px_rgba(12,12,16,0.08)]">
           <div className="relative aspect-[16/10] w-full">
             <Image
               src="/images/team-photo.jpg"
@@ -50,6 +63,10 @@ export function Team() {
               fill
               sizes="(max-width: 1024px) 100vw, 720px"
               className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[#047857]/20"
             />
           </div>
 

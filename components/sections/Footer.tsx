@@ -42,7 +42,7 @@ export function Footer() {
     <footer className="border-t border-[#2A2A33] bg-[var(--ink)] py-14 text-[var(--white)] md:py-16">
       <div className="container-page">
         {/* Top: Growth Playbooks + Newsletter */}
-        <div className="grid grid-cols-1 items-center gap-8 border-b border-[#2A2A33] pb-12 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-1 items-start gap-8 border-b border-[#2A2A33] pb-12 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <p className="type-eyebrow text-[var(--emerald-on-ink)]">
               Growth Playbooks
@@ -137,15 +137,18 @@ export function Footer() {
             <p className="mt-4 max-w-[320px] text-[15px] leading-[1.65] text-[#A1A1AA]">
               {homeContent.footer.description}
             </p>
-            <div className="mt-5 flex flex-col gap-2 text-[13px]">
-              <p className="w-fit rounded-[6px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-2.5 py-1 font-medium text-[#D1FAE5]">
-                {homeContent.ctaForm.phone}
+            <div className="mt-5 flex flex-col gap-2.5 text-[14px] text-white/75">
+              <p className="inline-flex items-center gap-2.5">
+                <span className="text-[var(--emerald)]" aria-hidden="true">☎</span>
+                <span>{homeContent.ctaForm.phone}</span>
               </p>
-              <p className="w-fit rounded-[6px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-2.5 py-1 font-medium text-[#D1FAE5]">
-                {homeContent.ctaForm.email}
+              <p className="inline-flex items-center gap-2.5">
+                <span className="text-[var(--emerald)]" aria-hidden="true">✉</span>
+                <span>{homeContent.ctaForm.email}</span>
               </p>
-              <p className="w-fit rounded-[6px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-2.5 py-1 font-medium text-[#D1FAE5]">
-                {homeContent.ctaForm.hours}
+              <p className="inline-flex items-center gap-2.5">
+                <span className="text-[var(--emerald)]" aria-hidden="true">◷</span>
+                <span>{homeContent.ctaForm.hours}</span>
               </p>
             </div>
           </div>
@@ -160,7 +163,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="inline-flex min-h-[32px] items-center text-[15px] text-[#A1A1AA] transition-colors duration-200 hover:text-[var(--emerald)]"
+                      className="inline-flex min-h-[32px] items-center text-[15px] text-white/75 transition-colors duration-200 hover:text-[var(--emerald)] hover:underline"
                     >
                       {link.label}
                     </a>

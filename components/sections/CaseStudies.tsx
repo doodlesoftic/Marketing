@@ -151,7 +151,11 @@ export function CaseStudies() {
                   alt={card.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 380px"
-                  className="scale-105 object-cover blur-[2px] brightness-50 transition-transform duration-300 group-hover:scale-110"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[#047857]/25"
                 />
                 <div className="absolute inset-0 flex items-center justify-center p-4">
                   <AnimatedAnalyticsLine

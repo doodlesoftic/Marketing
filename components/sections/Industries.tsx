@@ -6,7 +6,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Automotive",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Dealers", "Local SEO", "Paid Search"],
     href: "#audit",
     image: "/images/ind-automotive.jpg",
     alt: "Automotive industry",
@@ -15,7 +15,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "B2B & SaaS",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Pipeline", "GEO", "ABM"],
     href: "#audit",
     image: "/images/ind-b2b.jpg",
     alt: "B2B & SaaS industry",
@@ -24,7 +24,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Education",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Enrollment", "Content", "Social"],
     href: "#audit",
     image: "/images/ind-education.jpg",
     alt: "Education industry",
@@ -33,7 +33,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Home Services",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Leads", "Maps", "PPC"],
     href: "#audit",
     image: "/images/ind-home-services.jpg",
     alt: "Home Services industry",
@@ -42,7 +42,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Healthcare",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Patients", "Trust", "GEO"],
     href: "#audit",
     image: "/images/ind-healthcare.jpg",
     alt: "Healthcare industry",
@@ -51,7 +51,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Legal",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Authority", "SEO", "Intake"],
     href: "#audit",
     image: "/images/ind-legal.jpg",
     alt: "Legal industry",
@@ -60,7 +60,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Real Estate",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["Listings", "Retargeting", "Web"],
     href: "#audit",
     image: "/images/ind-real-estate.jpg",
     alt: "Real Estate industry",
@@ -69,7 +69,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Retail & D2C",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Lorem", "Ipsum", "Dolor"],
+    tags: ["ROAS", "Email & SMS", "CRO"],
     href: "#audit",
     image: "/images/ind-retail.jpg",
     alt: "Retail & D2C industry",
