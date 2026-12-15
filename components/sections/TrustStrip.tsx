@@ -39,18 +39,18 @@ export function TrustStrip() {
           </p>
 
           {/* Desktop / tablet row */}
-          <div className="hidden flex-wrap items-center gap-x-8 gap-y-4 md:flex">
+          <div className="hidden flex-wrap items-center gap-x-10 gap-y-4 md:flex">
             {TRUST_LOGOS.map((logo) => (
               <div
                 key={logo.src}
-                className="opacity-65 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0"
+                className="opacity-70 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0"
               >
                 <Image
                   src={logo.src}
                   alt={logo.alt}
-                  width={120}
-                  height={32}
-                  className="h-7 w-auto object-contain"
+                  width={160}
+                  height={44}
+                  className="h-10 w-auto object-contain lg:h-11"
                 />
               </div>
             ))}
