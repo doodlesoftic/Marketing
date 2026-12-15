@@ -19,7 +19,7 @@ function AnimatedAnalyticsLine({ path }: { path: string }) {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDrawn(true);
+      requestAnimationFrame(() => setDrawn(true));
       return;
     }
 
@@ -88,7 +88,9 @@ function StatCounter({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || value === 0) {
-      setDisplay(decimals > 0 ? value.toFixed(decimals) : String(value));
+      requestAnimationFrame(() =>
+        setDisplay(decimals > 0 ? value.toFixed(decimals) : String(value))
+      );
       return;
     }
 

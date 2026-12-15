@@ -99,7 +99,7 @@ function TestimonialCard({
 }) {
   if (item.type === "video") {
     return (
-      <article className="flex w-[340px] shrink-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[#2A2A33] bg-[var(--ink)] text-[var(--white)] sm:w-[380px]">
+      <article className="flex w-[296px] shrink-0 flex-col justify-between overflow-hidden rounded-[20px] border border-[#2A2A33] bg-[var(--ink)] text-[var(--white)] sm:w-[360px]">
         <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-[#14141B]">
           <Image
             src={item.thumbnail}
@@ -152,7 +152,7 @@ function TestimonialCard({
   }
 
   return (
-    <article className="flex w-[340px] shrink-0 flex-col justify-between rounded-[20px] border border-[#2A2A33] bg-[var(--ink)] p-7 text-[var(--white)] sm:w-[380px]">
+    <article className="flex w-[296px] shrink-0 flex-col justify-between rounded-[20px] border border-[#2A2A33] bg-[var(--ink)] p-7 text-[var(--white)] sm:w-[360px]">
       <div>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">

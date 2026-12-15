@@ -60,7 +60,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ink)] pt-12 pb-16 text-[var(--white)] md:pt-20 md:pb-24">
+    <section className="relative overflow-hidden bg-[var(--ink)] pt-10 pb-12 text-[var(--white)] md:pt-12 md:pb-16">
       {/* Subtle architectural grid & emerald ambient glow */}
       <div
         aria-hidden="true"
@@ -103,7 +103,7 @@ export function Hero() {
           </p>
 
           {/* 3-metric bar */}
-          <div className="grid w-full max-w-[540px] grid-cols-3 gap-3">
+          <div className="grid w-full max-w-[540px] grid-cols-3 gap-2 sm:gap-3">
             <div className="rounded-[14px] border border-[#2A2A33] bg-[#14141B]/90 p-3.5 sm:p-4">
               <p className="text-[22px] font-extrabold leading-none text-[var(--emerald)] sm:text-[26px]">
                 0.0x
