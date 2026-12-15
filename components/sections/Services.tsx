@@ -14,11 +14,32 @@ const SERVICE_ICONS: Record<string, string> = {
   web: "M3 5h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2zm0 4h20",
 };
 
+const SERVICE_METRICS: Record<string, { badge: string; stat: string }> = {
+  seo: { badge: "0.0x", stat: "+000% organic traffic in 00 months" },
+  ppc: { badge: "0.0x", stat: "+000% ROAS across paid channels" },
+  geo: { badge: "00%", stat: "+000% AI citation share in 00 months" },
+  social: { badge: "000K+", stat: "+000% engagement & qualified reach" },
+  email: { badge: "00%", stat: "+000% lifecycle retention revenue" },
+  web: { badge: "0.0x", stat: "+000% conversion rate lift" },
+};
+
 export function Services() {
-  const [activeId, setActiveId] = useState<string>(homeContent.services.items[0].id);
-  const activeService =
-    homeContent.services.items.find((s) => s.id === activeId) ??
-    homeContent.services.items[0];
+  const [activeId, setActiveId] = useState<string>("geo");
+  const items = homeContent.services.items;
+  const activeService = items.find((s) => s.id === activeId) ?? items[2];
+  const metric = SERVICE_METRICS[activeService.id] ?? SERVICE_METRICS.geo;
+
+  function handleKeyDown(e: React.KeyboardEvent, idx: number) {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = items[(idx + 1) % items.length];
+      setActiveId(next.id);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = items[(idx - 1 + items.length) % items.length];
+      setActiveId(prev.id);
+    }
+  }
 
   return (
     <section id="services" className="bg-[var(--white)] py-16 md:py-24">
@@ -28,37 +49,40 @@ export function Services() {
             <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">
               {homeContent.services.eyebrow}
             </p>
-            <h2 className="type-h2 text-[var(--ink)]">
+            <h2 className="text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
               {homeContent.services.headline}
             </h2>
           </div>
-          <p className="type-body max-w-[420px] text-[var(--body)]">
+          <p className="max-w-[420px] text-[17px] leading-[1.6] text-[#4B5563]">
             {homeContent.services.description}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* Left: Interactive service list */}
-          <div className="flex flex-col gap-3.5">
-            {homeContent.services.items.map((service) => {
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left: 7-column interactive service list */}
+          <div className="flex flex-col gap-3 lg:col-span-7" role="tablist" aria-label="Services">
+            {items.map((service, idx) => {
               const isActive = service.id === activeId;
               return (
                 <button
                   key={service.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveId(service.id)}
-                  className={`group flex w-full items-start justify-between gap-3.5 rounded-[16px] p-4 text-left transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,12,16,0.06)] sm:items-center sm:gap-4 sm:p-5 ${
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  className={`group flex w-full items-center justify-between gap-3 rounded-[16px] px-6 py-5 text-left transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--emerald-action)] ${
                     isActive
-                      ? "border border-[var(--emerald)] border-l-4 border-l-[var(--emerald-action)] bg-[var(--emerald-tint)]/50 shadow-[0_12px_28px_rgba(12,12,16,0.06)]"
-                      : "border border-[var(--line)] bg-[var(--white)]"
+                      ? "border border-[var(--emerald-action)] border-l-[3px] border-l-[var(--emerald-action)] bg-[#EAF8F0] shadow-[0_12px_28px_rgba(12,12,16,0.06)]"
+                      : "border border-[#E5E7EB] bg-[var(--white)]"
                   }`}
                 >
-                  <div className="flex min-w-0 items-start gap-3.5 sm:items-center sm:gap-4">
+                  <div className="flex min-w-0 items-start gap-3 sm:items-center">
                     <span
-                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] ${
+                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-200 ${
                         isActive
                           ? "bg-[var(--emerald-action)] text-[var(--white)]"
-                          : "bg-[var(--ink)] text-[var(--emerald)]"
+                          : "bg-[var(--emerald-tint)] text-[var(--emerald-action)]"
                       }`}
                       aria-hidden="true"
                     >
@@ -76,13 +100,13 @@ export function Services() {
                       </svg>
                     </span>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-[18px] font-extrabold text-[var(--ink)]">
                           {service.title}
                         </h3>
                         {service.featured && (
-                          <span className="rounded-full bg-[var(--emerald-tint)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--emerald-action)]">
-                            Featured
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--emerald)]/30 bg-[var(--white)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--emerald-action)]">
+                            <span aria-hidden="true">★</span> Featured
                           </span>
                         )}
                       </div>
@@ -94,10 +118,10 @@ export function Services() {
 
                   <span
                     aria-hidden="true"
-                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[16px] font-bold transition-colors duration-200 ${
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[16px] font-bold transition-[background-color,color,opacity] duration-200 ${
                       isActive
-                        ? "bg-[var(--emerald)] text-[var(--ink)]"
-                        : "bg-[var(--emerald-tint)] text-[var(--emerald-action)] group-hover:bg-[var(--emerald)] group-hover:text-[var(--ink)]"
+                        ? "bg-[var(--emerald)] text-[var(--ink)] opacity-100"
+                        : "text-[var(--ink)] opacity-40 group-hover:bg-[var(--emerald)] group-hover:text-[var(--ink)] group-hover:opacity-100"
                     }`}
                   >
                     →
@@ -107,23 +131,26 @@ export function Services() {
             })}
           </div>
 
-          {/* Right: Dark spotlight card (sticky on desktop) */}
-          <div className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--ink)] text-[var(--white)] lg:sticky lg:top-28">
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
+          {/* Right: 5-column sticky dark spotlight card */}
+          <div className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--ink)] text-[var(--white)] transition-opacity duration-250 lg:sticky lg:top-24 lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
               <Image
+                key={activeService.image}
                 src={activeService.image}
                 alt={`${activeService.title} performance spotlight`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
-                className="object-cover"
+                className="object-cover transition-opacity duration-250"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[#047857]/20"
+                className="pointer-events-none absolute inset-0 bg-[#047857]/25"
               />
               <div className="absolute top-4 left-4 rounded-[12px] bg-[var(--emerald)] px-3.5 py-2 text-[var(--ink)]">
-                <p className="text-[22px] font-extrabold leading-none">0.0x</p>
-                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.06em]">
+                <p className="text-[22px] font-extrabold leading-none">
+                  {metric.badge}
+                </p>
+                <p className="mt-0.5 text-[12px] font-bold uppercase tracking-[0.06em]">
                   Avg. return
                 </p>
               </div>
@@ -137,25 +164,27 @@ export function Services() {
                 <h3 className="mt-2 text-[22px] font-extrabold leading-[1.35] text-[var(--white)]">
                   Lorem ipsum dolor sit amet consectetur
                 </h3>
-                <p className="mt-2 text-[15px] leading-[1.6] text-[#A1A1AA]">
+                <p className="mt-2 text-[15px] leading-[1.6] text-white/75">
                   {activeService.description}
                 </p>
 
-                <div className="mt-5 rounded-[14px] border border-[#2A2A33] bg-[#16161D] p-4">
+                <div className="mt-5 rounded-[12px] border border-white/[0.12] bg-[#16181d] p-4">
                   <p className="text-[14px] font-semibold text-[var(--white)]">
-                    <span className="text-[var(--emerald)]">+000%</span> lorem ipsum
-                    metric in 00 months
+                    <span className="text-[var(--emerald)]">
+                      {metric.stat.split(" ")[0]}
+                    </span>{" "}
+                    {metric.stat.split(" ").slice(1).join(" ")}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#2A2A33] pt-5">
-                <span className="text-[14px] text-[#A1A1AA]">
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/[0.12] pt-5">
+                <span className="text-[14px] text-white/70">
                   00+ lorem case studies
                 </span>
                 <a
                   href="#work"
-                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-[15px] font-bold text-[var(--emerald)] hover:underline"
+                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-[14px] font-bold text-[var(--emerald)] hover:underline"
                 >
                   See all case studies →
                 </a>

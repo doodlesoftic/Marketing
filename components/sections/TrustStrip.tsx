@@ -98,22 +98,22 @@ export function TrustStrip() {
         <div className="relative w-full overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[var(--white)] to-transparent sm:w-20"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[var(--white)] to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[var(--white)] to-transparent sm:w-20"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[var(--white)] to-transparent"
           />
 
           <div className="animate-marquee-ltr gap-3 px-3">
             {loopCountries.map((country, idx) => (
               <div
                 key={`${country.label}-${idx}`}
-                className="inline-flex shrink-0 items-center gap-2.5 rounded-none border border-[var(--line)] bg-[var(--white)] px-4 py-2 text-[14px] font-semibold text-[var(--ink)]"
+                className="inline-flex h-11 shrink-0 items-center gap-2.5 rounded-none border border-[#E5E7EB] bg-[var(--white)] px-4 text-[14px] font-semibold text-[var(--ink)]"
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--mist)] text-[18px] leading-none"
+                  className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--mist)] text-[14px] leading-none"
                 >
                   {country.flag}
                 </span>
