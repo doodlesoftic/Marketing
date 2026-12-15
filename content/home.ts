@@ -282,7 +282,7 @@ export const homeContent = {
           "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       },
       {
-        question: "What is included in the free audit plan?",
+        question: "What is included in the free audit?",
         answer:
           "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
       },
@@ -295,6 +295,11 @@ export const homeContent = {
         question: "How do you handle reporting and attribution?",
         answer:
           "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+      },
+      {
+        question: "Can we pause or adjust our plan month to month?",
+        answer:
+          "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
       },
     ],
   },
