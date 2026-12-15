@@ -47,13 +47,13 @@ export function Services() {
                   key={service.id}
                   type="button"
                   onClick={() => setActiveId(service.id)}
-                  className={`group flex w-full items-center justify-between gap-4 rounded-[16px] p-5 text-left transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,12,16,0.06)] ${
+                  className={`group flex w-full items-start justify-between gap-3.5 rounded-[16px] p-4 text-left transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(12,12,16,0.06)] sm:items-center sm:gap-4 sm:p-5 ${
                     isActive
                       ? "border border-[var(--emerald)] border-l-4 border-l-[var(--emerald-action)] bg-[var(--emerald-tint)]/50 shadow-[0_12px_28px_rgba(12,12,16,0.06)]"
                       : "border border-[var(--line)] bg-[var(--white)]"
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-4">
+                  <div className="flex min-w-0 items-start gap-3.5 sm:items-center sm:gap-4">
                     <span
                       className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] ${
                         isActive
@@ -151,7 +151,7 @@ export function Services() {
                 </span>
                 <a
                   href="#work"
-                  className="inline-flex min-h-[44px] items-center text-[15px] font-bold text-[var(--emerald)] hover:underline"
+                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap text-[15px] font-bold text-[var(--emerald)] hover:underline"
                 >
                   See all case studies →
                 </a>

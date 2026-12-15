@@ -207,18 +207,32 @@ export function CtaForm() {
                   >
                     Service
                   </label>
-                  <select
-                    id="lead-service"
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className="h-12 w-full rounded-[10px] border border-[var(--line)] bg-[var(--white)] px-3.5 text-[16px] text-[var(--ink)]"
-                  >
-                    {homeContent.ctaForm.services.map((item) => (
-                      <option key={item} value={item}>
-                        {item}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      id="lead-service"
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className="h-12 w-full appearance-none rounded-[12px] border border-[var(--line)] bg-[var(--white)] pr-10 pl-3.5 text-[16px] text-[var(--ink)]"
+                    >
+                      {homeContent.ctaForm.services.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[var(--ink-500)]"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
                 </div>
 
                 {status === "error" && serverError && (
