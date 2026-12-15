@@ -176,7 +176,7 @@ export function GeoSpotlight() {
 
           <a
             href={homeContent.geoSpotlight.cta.href}
-            className="mt-8 inline-flex h-[54px] items-center justify-center rounded-[12px] bg-[var(--emerald)] px-7 text-[16px] font-bold text-[var(--ink)] transition-colors duration-200 hover:bg-[#34D399]"
+            className="mt-8 inline-flex h-[54px] items-center justify-center rounded-[10px] bg-[var(--emerald)] px-7 text-[16px] font-bold text-[var(--ink)] transition-colors duration-200 hover:bg-[#34D399]"
           >
             {homeContent.geoSpotlight.cta.label}
           </a>

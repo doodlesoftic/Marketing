@@ -62,7 +62,7 @@ export function Faq() {
 
             <a
               href="#audit"
-              className="mt-7 inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--white)] px-6 text-[15px] font-bold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--emerald-tint)]"
+              className="mt-7 inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-[var(--white)] px-6 text-[15px] font-bold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--emerald-tint)]"
             >
               Get free audit →
             </a>
