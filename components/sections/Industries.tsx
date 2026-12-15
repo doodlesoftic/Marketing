@@ -38,13 +38,13 @@ export function Industries() {
               >
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--emerald-action)]">
+                    <h3 className="text-[22px] font-extrabold leading-[1.3] text-[var(--ink)]">
                       {item.name}
-                    </p>
-                    <h3 className="mt-2.5 text-[18px] font-bold leading-[1.4] text-[var(--ink)]">
-                      Lorem ipsum dolor sit amet consectetur
                     </h3>
-                    <p className="mt-2 text-[13px] text-[var(--muted)]">
+                    <p className="mt-2 text-[14px] leading-[1.55] text-[var(--body)]">
+                      Lorem ipsum dolor sit amet consectetur
+                    </p>
+                    <p className="mt-2 text-[12px] font-medium text-[var(--muted)]">
                       {item.sub}
                     </p>
                   </div>
