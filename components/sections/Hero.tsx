@@ -170,7 +170,7 @@ export function Hero() {
               </div>
 
               <h2 className="mt-4 text-[24px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[var(--ink)]">
-                Ready to outperform?
+                Lorem ipsum dolor?
               </h2>
               <p className="mt-1.5 text-[14px] text-[var(--ink-700)]">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
