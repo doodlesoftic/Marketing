@@ -89,6 +89,7 @@ export function Header() {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {drawerOpen && (
