@@ -47,7 +47,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     type: "video",
     tag: "GEO",
     duration: "01:42",
-    thumbnail: "/images/team-photo.jpg",
+    thumbnail: "/images/testimonial-video-1.jpg",
     quote: "Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
     name: "Amet Consectetur",
     company: "Adipiscing Co",
@@ -65,7 +65,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     type: "video",
     tag: "PPC",
     duration: "02:15",
-    thumbnail: "/images/ind-healthcare.jpg",
+    thumbnail: "/images/testimonial-video-2.jpg",
     quote: "Duis aute irure dolor in reprehenderit in voluptate velit.",
     name: "Labore Dolore",
     company: "Magna Group",
@@ -80,9 +80,10 @@ const TESTIMONIALS: TestimonialItem[] = [
     company: "Exercitation Co",
   },
   {
-    type: "quote",
+    type: "video",
     tag: "Web Design",
-    highlight: "00% higher conversion rate",
+    duration: "01:58",
+    thumbnail: "/images/testimonial-video-3.jpg",
     quote:
       "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
     name: "Veniam Quis",
@@ -105,8 +106,8 @@ function TestimonialCard({
             src={item.thumbnail}
             alt={`${item.name} video testimonial`}
             fill
-            sizes="(max-width: 640px) 340px, 380px"
-            className="object-cover"
+            sizes="(max-width: 640px) 296px, 360px"
+            className="object-cover object-top"
           />
           <div className="absolute inset-0 bg-[#0C0C10]/35" />
           <span className="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--emerald)] text-[var(--ink)] shadow-[0_0_24px_rgba(16,185,129,0.45)]">
