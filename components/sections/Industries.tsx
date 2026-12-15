@@ -6,7 +6,7 @@ const INDUSTRIES_DATA: IndustryCardProps[] = [
   {
     title: "Automotive",
     description: "Lorem ipsum dolor sit amet consectetur",
-    tags: ["Dealers", "Local SEO", "Paid Search"],
+    tags: ["Dealers", "Local SEO", "PPC"],
     href: "#audit",
     image: "/images/ind-automotive.jpg",
     alt: "Automotive industry",
@@ -82,18 +82,30 @@ export function IndustriesSection() {
     <section id="industries" className="bg-[var(--white)] py-16 md:py-24">
       <Reveal className="container-page">
         <div className="mx-auto max-w-[660px] text-center">
-          <p className="type-eyebrow mb-3 text-[var(--emerald-action)]">
+          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--emerald-action)]">
             Industries
           </p>
-          <h2 className="type-h2 text-[var(--ink)]">
+          <h2 className="text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
             {homeContent.industries.headline}
           </h2>
+          <p className="mx-auto mt-3 max-w-[560px] text-[17px] leading-[1.6] text-[#4B5563]">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {INDUSTRIES_DATA.map((industry) => (
             <IndustryCard key={industry.title} {...industry} />
           ))}
+        </div>
+
+        <div className="mt-12 flex flex-col items-center gap-4 text-center">
+          <p className="text-[16px] font-medium text-[#4B5563]">
+            Don&apos;t see your industry?
+          </p>
+          <a href="#audit" className="btn-secondary h-12">
+            Talk to us
+          </a>
         </div>
       </Reveal>
     </section>

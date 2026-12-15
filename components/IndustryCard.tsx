@@ -23,22 +23,22 @@ export function IndustryCard({
     <a
       href={href}
       aria-label={title}
-      className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-black/[0.08] bg-[var(--white)] transition-[transform,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--emerald-action)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--emerald-head)] [@media(hover:hover)]:hover:shadow-[0_18px_40px_rgba(12,12,16,0.08)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-[var(--white)] transition-[transform,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--emerald-action)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--emerald-action)] [@media(hover:hover)]:hover:shadow-[0_20px_50px_rgba(15,17,18,0.08)]"
     >
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-[var(--ink)]">
+          <h3 className="text-[20px] font-semibold leading-[1.25] text-[var(--ink)]">
             {title}
           </h3>
           <span
             aria-hidden="true"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--emerald-tint)] text-[17px] font-bold text-[var(--emerald-action)] transition-[background-color,color,transform] duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:bg-[var(--emerald-action)] [@media(hover:hover)]:group-hover:text-[var(--white)]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF8F0] text-[16px] font-bold text-[#1B6B4A] transition-[background-color,color,transform] duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:bg-[#1B6B4A] [@media(hover:hover)]:group-hover:text-[var(--white)]"
           >
             ↗
           </span>
         </div>
 
-        <p className="mt-2.5 text-[15px] leading-[1.55] text-[#4b5563]">
+        <p className="mt-2.5 line-clamp-2 text-[15px] leading-[1.5] text-[#4B5563]">
           {description}
         </p>
 
@@ -49,7 +49,7 @@ export function IndustryCard({
           {tags.map((tag) => (
             <li
               key={tag}
-              className="inline-flex items-center whitespace-nowrap rounded-full border border-[var(--emerald)]/25 bg-[var(--emerald-tint)] px-2 py-1 text-[12px] font-semibold leading-none text-[var(--emerald-action)]"
+              className="inline-flex items-center whitespace-nowrap rounded-full border border-[rgba(34,163,102,0.25)] bg-[#EAF8F0] px-3 py-1.5 text-[12px] font-semibold leading-none text-[#1B6B4A]"
             >
               {tag}
             </li>
@@ -57,7 +57,7 @@ export function IndustryCard({
         </ul>
       </div>
 
-      <div className="relative mt-auto aspect-[16/9] w-full overflow-hidden border-t border-black/[0.08] bg-[var(--ink)]">
+      <div className="relative mt-auto h-[140px] w-full overflow-hidden border-t border-[#E5E7EB] bg-[var(--ink)] sm:h-[160px]">
         <Image
           src={image}
           alt={alt}
@@ -65,11 +65,11 @@ export function IndustryCard({
           height={360}
           loading="lazy"
           style={{ objectPosition: imagePosition }}
-          className="h-full w-full object-cover saturate-[0.9] contrast-[1.05] transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-105"
+          className="h-full w-full object-cover saturate-[0.9] contrast-[1.05] transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-[1.04]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#047857]/40 via-[#0C0C10]/10 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-[rgba(27,107,74,0.40)] mix-blend-multiply"
         />
       </div>
     </a>
