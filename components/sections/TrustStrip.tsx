@@ -9,10 +9,14 @@ const COUNTRIES = [
   { flag: "🇫🇷", label: "Tempor FR" },
   { flag: "🇯🇵", label: "Magna JP" },
   { flag: "🇸🇬", label: "Aliqua SG" },
+  { flag: "🇳🇱", label: "Veniam NL" },
+  { flag: "🇦🇪", label: "Quis AE" },
+  { flag: "🇮🇳", label: "Laboris IN" },
+  { flag: "🇧🇷", label: "Consectetur BR" },
 ];
 
 export function TrustStrip() {
-  const loopCountries = [...COUNTRIES, ...COUNTRIES, ...COUNTRIES];
+  const loopCountries = [...COUNTRIES, ...COUNTRIES, ...COUNTRIES, ...COUNTRIES];
 
   return (
     <section className="border-y border-[var(--line)] bg-[var(--white)]">
