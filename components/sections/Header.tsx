@@ -6,18 +6,36 @@ import { homeContent } from "@/content/home";
 
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDrawerOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [drawerOpen]);
 
   return (
-    <header className="sticky top-0 z-50 h-20 w-full border-b border-[var(--line)] bg-[var(--white)]">
+    <header
+      className={`sticky top-0 z-50 h-20 w-full transition-[background-color,border-color,backdrop-filter] duration-200 ${
+        scrolled
+          ? "border-b border-[var(--line)] bg-[var(--white)]/90 backdrop-blur-md"
+          : "border-b border-transparent bg-[var(--white)]"
+      }`}
+    >
       <div className="container-page flex h-full items-center justify-between gap-6">
         <Link
           href="#"
@@ -41,7 +59,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-[16px] font-semibold text-[var(--ink)] transition-colors duration-200 hover:text-[var(--emerald-action)]"
+              className="rounded-full px-3 py-1.5 text-[16px] font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--emerald-tint)] hover:text-[var(--emerald-action)]"
             >
               {item.label}
             </a>
