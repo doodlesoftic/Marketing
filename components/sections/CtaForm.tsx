@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { homeContent } from "@/content/home";
 
@@ -82,6 +83,21 @@ export function CtaForm() {
               <p className="inline-flex w-fit items-center gap-2 rounded-[8px] border border-dashed border-[#10B981]/50 bg-[#10B981]/10 px-3 py-1.5 font-medium text-[#D1FAE5]">
                 {homeContent.ctaForm.hours}
               </p>
+            </div>
+
+            <div className="group relative mt-8 w-full overflow-hidden rounded-[16px] border border-[#10B981]/30 shadow-[0_16px_40px_rgba(16,185,129,0.18)]">
+              <Image
+                src="/images/cta-actions.jpg"
+                alt="Clear actions growth roadmap"
+                width={640}
+                height={360}
+                loading="lazy"
+                className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-tr from-[#10B981]/10 via-transparent to-[#10B981]/10"
+              />
             </div>
           </div>
 
