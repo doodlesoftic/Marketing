@@ -44,8 +44,6 @@ export function Footer() {
     setEmail("");
   }
 
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="bg-[#0F1112] text-[var(--white)]">
       {/* Block 1: Growth Playbooks + Newsletter strip */}
@@ -259,7 +257,7 @@ export function Footer() {
           {/* Bottom bar */}
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] py-6 sm:flex-row sm:items-center">
             <p className="text-[14px] text-[#8E9993]">
-              © {currentYear} LOGO. All rights reserved.
+              {homeContent.footer.copyright}
             </p>
             <div className="flex items-center gap-6">
               {homeContent.footer.legal.map((item) => (
