@@ -133,7 +133,7 @@ export function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email address"
-                    className="h-[52px] flex-1 rounded-[12px] border border-white/[0.12] bg-[#0F1112] px-4 text-[15px] text-[var(--white)] placeholder:text-[#8A8F8C] focus:border-[var(--emerald)] focus:outline-none"
+                    className="h-[52px] min-h-[52px] w-full rounded-[12px] border border-white/[0.12] bg-[#0F1112] px-4 text-[15px] text-[var(--white)] placeholder:text-[#8A8F8C] focus:border-[var(--emerald)] focus:outline-none sm:flex-1"
                   />
                   <button
                     type="submit"
