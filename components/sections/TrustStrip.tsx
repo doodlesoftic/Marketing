@@ -48,9 +48,9 @@ export function TrustStrip() {
                 <Image
                   src={logo.src}
                   alt={logo.alt}
-                  width={120}
-                  height={24}
-                  className="h-6 w-auto object-contain"
+                  width={160}
+                  height={44}
+                  className="h-10 w-auto object-contain lg:h-11"
                 />
               </div>
             ))}
