@@ -9,7 +9,7 @@ export const homeContent = {
       { label: "FAQ", href: "#faq" },
     ],
     cta: {
-      label: "Get free audit",
+      label: "Get my free audit",
       href: "#audit",
     },
   },
@@ -19,7 +19,7 @@ export const homeContent = {
     headlineHighlight: "consectetur elit",
     lead: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
     primaryCta: {
-      label: "Get your free audit",
+      label: "Get my free audit",
       href: "#audit",
     },
     secondaryCta: {
