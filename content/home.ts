@@ -19,7 +19,7 @@ export const homeContent = {
     headlineHighlight: "consectetur elit",
     lead: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
     primaryCta: {
-      label: "Get your free audit →",
+      label: "Get your free audit",
       href: "#audit",
     },
     secondaryCta: {
@@ -263,7 +263,7 @@ export const homeContent = {
     description:
       "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
     cta: {
-      label: "Meet the team →",
+      label: "Meet the team",
       href: "#audit",
     },
     image: "/images/team.svg",
@@ -307,7 +307,7 @@ export const homeContent = {
     email: "[Email address – to be supplied]",
     hours: "[Opening hours – to be supplied]",
     services: ["SEO", "PPC", "GEO", "Social media", "Web design"],
-    submitLabel: "Get my free audit →",
+    submitLabel: "Get my free audit",
     note: "We reply within one business day.",
   },
   footer: {
