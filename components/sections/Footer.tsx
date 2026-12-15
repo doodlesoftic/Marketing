@@ -181,11 +181,17 @@ export function Footer() {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-[14px] text-[#A1A1AA] transition-colors duration-200 hover:text-[var(--white)]"
+                className="text-[14px] text-white/70 transition-colors duration-200 hover:text-[var(--white)] hover:underline"
               >
                 {item.label}
               </a>
             ))}
+            <a
+              href="#"
+              className="text-[14px] font-semibold text-[var(--emerald)] transition-colors duration-200 hover:underline"
+            >
+              Back to top ↑
+            </a>
           </div>
         </div>
       </div>

@@ -169,26 +169,19 @@ export function Hero() {
             <div className="h-1.5 w-full bg-[var(--emerald)]" />
             <div className="p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4">
-                <div className="flex -space-x-2.5" aria-hidden="true">
-                  {AVATAR_TONES.map((tone, idx) => (
-                    <span
-                      key={idx}
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--white)] text-[12px] font-bold ${tone}`}
-                    >
-                      0{idx + 1}
-                    </span>
-                  ))}
-                </div>
-                <span className="rounded-full bg-[var(--emerald-tint)] px-3 py-1 text-[12px] font-bold text-[var(--emerald-action)]">
+                <span className="rounded-full bg-[var(--emerald-tint)] px-3.5 py-1 text-[13px] font-bold text-[var(--emerald-action)]">
                   Free Audit
+                </span>
+                <span className="text-[13px] font-medium text-[var(--ink-500)]">
+                  1-minute request
                 </span>
               </div>
 
               <h2 className="mt-4 text-[24px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[var(--ink)]">
                 Ready to outperform?
               </h2>
-              <p className="mt-1.5 text-[15px] text-[var(--body)]">
-                {homeContent.hero.proof}
+              <p className="mt-1.5 text-[14px] text-[var(--ink-700)]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
               </p>
 
               {status === "success" ? (

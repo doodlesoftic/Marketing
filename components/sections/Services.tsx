@@ -107,8 +107,8 @@ export function Services() {
             })}
           </div>
 
-          {/* Right: Dark spotlight card with AI-generated image */}
-          <div className="flex flex-col overflow-hidden rounded-[24px] bg-[var(--ink)] text-[var(--white)]">
+          {/* Right: Dark spotlight card (sticky on desktop) */}
+          <div className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--ink)] text-[var(--white)] lg:sticky lg:top-28">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
                 src={activeService.image}
