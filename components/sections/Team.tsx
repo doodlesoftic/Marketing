@@ -81,7 +81,7 @@ export function Team() {
 
         {/* Right (desktop) / Top (mobile): Image card */}
         <div className="order-1 min-w-0 overflow-hidden rounded-[24px] border border-[#E5E7EB] shadow-[0_30px_80px_rgba(15,17,18,0.10)] lg:order-2 lg:col-span-7">
-          <div className="relative aspect-[4/3] w-full">
+          <div className="relative aspect-[16/10] max-h-[380px] w-full">
             <Image
               src="/images/team-photo.jpg"
               alt="Marketing agency team collaborating"
